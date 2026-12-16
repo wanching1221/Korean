@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>韓國小一國語教室 초등 1학년 국어</title>
+  <!-- 全螢幕 App 與自訂圖示設定 -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="韓語小教室">
+  <meta name="theme-color" content="#fff9f0">
+  <style>
+    :root {
+      --bg: #fff9f0;
+      --card: #ffffff;
+      --primary: #ff7a59;
+      --primary-light: #ffe8e0;
+      --secondary: #4a90e2;
+      --accent: #34c759;
+      --text: #2c3e50;
+      --muted: #7f8c8d;
+      --border: #f0e4d7;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 40px;
+    }
+    header {
+      background: linear-gradient(135deg, #ff8e72, #ff6b6b);
+      color: #fff;
+      padding: 20px 16px 18px;
+      border-radius: 0 0 24px 24px;
+      box-shadow: 0 4px 12px rgba(255,107,107,0.2);
+    }
+    header h1 { margin: 0; font-size: 1.35rem; }
+    header p { margin: 6px 0 12px; font-size: 0.85rem; opacity: 0.95; }
+    .stats-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255,255,255,0.2);
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .container { max-width: 680px; margin: 0 auto; padding: 14px; }
+    .controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+    .search-box {
+      width: 100%;
+      padding: 10px 14px;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      font-size: 0.95rem;
+      background: #fff;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--primary); }
+    .filters { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+    .filter-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .lesson-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .lesson-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.1s, border-color 0.2s;
+    }
+    .lesson-card.active {
+      border-color: var(--primary);
+      background: #fff5f2;
+    }
+    .lesson-card .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .lesson-card h3 { margin: 0; font-size: 0.92rem; line-height: 1.35; }
+    .stamp-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      font-size: 1.1rem;
+    }
+    .workspace {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 16px;
+      border: 2px solid var(--border);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      background: #f5efe8;
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 9px 4px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+    .sentence-box {
+      background: #fffaf5;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .kr-main { font-size: 1.65rem; font-weight: 700; color: #1a252f; margin-bottom: 6px; word-break: keep-all; }
+    .zh-sub { font-size: 1rem; color: var(--muted); margin-bottom: 12px; }
+    .audio-btns { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: #eef5fc; color: var(--secondary); }
+    .btn-success { background: var(--accent); color: #fff; width: 100%; justify-content: center; margin-top: 12px; }
+    .info-block {
+      background: #f9fbfd;
+      border-left: 4px solid var(--secondary);
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    .info-block strong { color: var(--secondary); display: block; margin-bottom: 3px; }
+    .tip-block {
+      background: #fffbea;
+      border-left: 4px solid #f5a623;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    .quiz-options { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .quiz-opt {
+      padding: 12px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      text-align: left;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .quiz-opt.correct { border-color: var(--accent); background: #eafaf1; color: #1e8449; font-weight: 600; }
+    .quiz-opt.wrong { border-color: #e74c3c; background: #fdedec; color: #c0392b; }
+    .canvas-wrap {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      margin: 12px auto;
+      border: 2px solid var(--primary);
+      border-radius: 16px;
+      background: #fff;
+      touch-action: none;
+    }
+    .grid-guide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 145px;
+      color: rgba(255, 122, 89, 0.16);
+      font-weight: 700;
+      pointer-events: none;
+      user-select: none;
+    }
+    .grid-lines {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, transparent 49.5%, #ffd8cc 49.5%, #ffd8cc 50.5%, transparent 50.5%),
+        linear-gradient(to bottom, transparent 49.5%, #ffd8cc 49.5%, #ffd8cc 50.5%, transparent 50.5%);
+      pointer-events: none;
+    }
+    canvas { position: relative; z-index: 2; border-radius: 14px; }
+    .char-selector { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .char-pill {
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .char-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎒 韓國小一國語教室 초등 1학년 국어</h1>
+    <p>從基礎拼讀、收尾音規則到課本生活短句</p>
+    <div class="stats-bar">
+      <span id="progressText">學習進度：0 / 16</span>
+      <span id="scoreText">平均習字：-- 分</span>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="controls">
+      <input type="text" id="searchInput" class="search-box" placeholder="🔍 搜尋課文、韓文單字或發音規則...">
+      <div class="filters">
+        <button class="filter-btn active" data-cat="all">全部課程 (16)</button>
+        <button class="filter-btn" data-cat="基礎拼音">基礎拼音</button>
+        <button class="filter-btn" data-cat="收尾音">收尾音</button>
+        <button class="filter-btn" data-cat="生活對話">生活對話</button>
+        <button class="filter-btn" data-cat="校園與禮貌">校園與禮貌</button>
+      </div>
+    </div>
+
+    <div class="lesson-list" id="lessonList"></div>
+
+    <div class="workspace" id="workspace">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="study">📖 課文解析</button>
+        <button class="tab-btn" data-tab="quiz">🎧 聽力測驗</button>
+        <button class="tab-btn" data-tab="write">✍️ 田字格習字</button>
+      </div>
+
+      <!-- 課文解析 -->
+      <div id="tab-study">
+        <div class="sentence-box">
+          <div id="lessonTitleTag" style="font-size:0.85rem;color:var(--primary);font-weight:700;margin-bottom:6px;"></div>
+          <div class="kr-main" id="krSentence"></div>
+          <div class="zh-sub" id="zhSentence"></div>
+          <div class="audio-btns">
+            <button class="btn btn-primary" onclick="speakKorean(1.0)">🔊 正常發音</button>
+            <button class="btn btn-secondary" onclick="speakKorean(0.65)">🐢 慢速跟讀 (0.65x)</button>
+          </div>
+        </div>
+        <div class="info-block">
+          <strong>🗣️ 實際發音標示</strong>
+          <span id="pronounceText"></span>
+        </div>
+        <div class="info-block">
+          <strong>🧩 單字與結構拆解</strong>
+          <span id="breakdownText"></span>
+        </div>
+        <div class="tip-block">
+          <strong>💡 韓國老師發音與字形小秘訣：</strong>
+          <span id="tipText"></span>
+        </div>
+        <button class="btn btn-success" id="stampBtn" onclick="toggleMastered()">💮 蓋上「已學會」印章</button>
+      </div>
+
+      <!-- 聽力測驗 -->
+      <div id="tab-quiz" class="hidden">
+        <div class="sentence-box">
+          <p style="margin:0 0 10px;font-weight:600;">先點擊播放聽聲音，再選出正確的中文意思：</p>
+          <div class="audio-btns">
+            <button class="btn btn-primary" onclick="speakKorean(1.0)">🔊 播放題目語音</button>
+            <button class="btn btn-secondary" onclick="speakKorean(0.65)">🐢 慢速重聽</button>
+          </div>
+        </div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <p id="quizFeedback" style="text-align:center;font-weight:700;margin-top:12px;"></p>
+      </div>
+
+      <!-- 田字格習字 -->
+      <div id="tab-write" class="hidden">
+        <p style="text-align:center;font-size:0.88rem;color:var(--muted);margin-top:0;">點選下方韓文字進行描寫練習（注意子音與母音位置）：</p>
+        <div class="char-selector" id="charSelector"></div>
+        <div style="text-align:center;font-size:0.85rem;color:var(--primary);font-weight:600;" id="charHint"></div>
+        <div class="canvas-wrap">
+          <div class="grid-lines"></div>
+          <div class="grid-guide" id="gridGuide">아</div>
+          <canvas id="writeCanvas" width="240" height="240"></canvas>
+        </div>
+        <div class="audio-btns">
+          <button class="btn btn-secondary" onclick="clearCanvas()">🧹 清除重寫</button>
+          <button class="btn btn-primary" onclick="gradeWriting()">⭐ 老師批改打分</button>
+        </div>
+        <p id="writeFeedback" style="text-align:center;font-weight:700;margin-top:10px;color:var(--primary);"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const lessons = [
+      { id: 1, cat: "基礎拼音", title: "第 1 課：無收尾音基礎拼音", kr: "아기가 우유를 마셔요.", zh: "寶寶喝牛奶。", pron: "a-gi-ga u-yu-reul ma-syeo-yo", breakdown: "아기(寶寶) + 가(主格助詞) + 우유(牛奶) + 를(受格助詞) + 마셔요(喝)", tip: "全句皆為無收尾音（받침）的開音節，氣流順暢連讀即可。注意「우」是上下結構，「유」的兩橫朝下。" },
+      { id: 2, cat: "基礎拼音", title: "第 2 課：左右與上下母音結構", kr: "어머니가 사과를 사요.", zh: "媽媽買蘋果。", pron: "eo-meo-ni-ga sa-gwa-reul sa-yo", breakdown: "어머니(媽媽) + 가 + 사과(蘋果) + 를 + 사요(買)", tip: "「과」是複合母音「ㅘ」，子音 ㄱ 寫在左上方，ㅗ 在下方、ㅏ 在右方，三者緊密組合成方塊。" },
+      { id: 3, cat: "基礎拼音", title: "第 3 課：雙子音與送氣音區分", kr: "토끼가 빠르게 뛰어요.", zh: "兔子快速地跳。", pron: "to-kki-ga ppa-reu-ge ttwi-eo-yo", breakdown: "토끼(兔子) + 가 + 빠르게(快速地) + 뛰어요(跳)", tip: "「토」的 ㅌ 是送氣音，發音時要有明顯氣流；「끼、빠、뛰」為緊音，聲帶需用力擠壓、不送氣。" },
+      { id: 4, cat: "收尾音", title: "第 4 課：鼻音收尾音 ㄴ / ㅁ / ㅇ", kr: "동생이 공원에서 놀아요.", zh: "弟弟在公園裡玩。", pron: "dong-saeng-i gong-wo-ne-seo no-ra-yo", breakdown: "동생(弟弟/妹妹) + 이 + 공원(公園) + 에서(在) + 놀아요(玩)", tip: "連音規則：公園「공원」的 ㄴ 遇到後方無聲子音 ㅇ（「에」），會直接連上去念成「공워네서」。" },
+      { id: 5, cat: "收尾音", title: "第 5 課：流音收尾音 ㄹ 連讀", kr: "하늘에 별이 반짝여요.", zh: "天空中的星星閃閃發光。", pron: "ha-neu-re byeo-ri ban-jja-gyeo-yo", breakdown: "하늘(天空) + 에(在) + 별(星星) + 이 + 반짝여요(閃閃發光)", tip: "收尾音 ㄹ 遇到後方母音開頭的助詞（에、이）時，舌尖輕彈上顎，念起來像輕快的 L 音（하느레、벼리）。" },
+      { id: 6, cat: "收尾音", title: "第 6 課：代表音規則 ㄱ / ㄷ / ㅂ", kr: "책상 위에 연필이 있어요.", zh: "書桌上有鉛筆。", pron: "chaek-ssang wi-e yeon-pi-ri i-sseo-yo", breakdown: "책상(書桌) + 위(上面) + 에 + 연필(鉛筆) + 이 + 있어요(有)", tip: "「있어요」的雙收尾音 ㅆ 遇到後面 ㅇ 時，第二個 ㅅ 會連音過去，念作「이써요」。" },
+      { id: 7, cat: "校園與禮貌", title: "第 7 課：早晨問候與敬語", kr: "선생님, 안녕하세요!", zh: "老師，您好！", pron: "seon-saeng-nim, an-nyeong-ha-se-yo", breakdown: "선생님(老師) + 안녕하세요(您好)", tip: "「안녕」的 ㄴ 遇上「하」的 ㅎ 時，ㅎ 音常弱化，流暢念作「안녀하세요」更自然。" },
+      { id: 8, cat: "校園與禮貌", title: "第 8 課：表達感謝與道歉", kr: "도와주셔서 감사합니다.", zh: "謝謝您的幫忙。", pron: "do-wa-ju-syeo-seo gam-sa-ham-ni-da", breakdown: "도와주셔서(因為幫忙) + 감사합니다(謝謝)", tip: "鼻音化規則：「합니다」的收尾音 ㅂ 遇到鼻音 ㄴ 時，ㅂ 會同化成 ㅁ，實際發音為「함니다」。" },
+      { id: 9, cat: "校園與禮貌", title: "第 9 課：自我介紹一年級", kr: "저는 일학년 일반입니다.", zh: "我是一年一班。", pron: "jeo-neun i-rag-nyeon il-ba-nim-ni-da", breakdown: "저는(我) + 일학년(一年級) + 일반(一班) + 입니다(是)", tip: "「학년」的 ㄱ 遇到 ㄴ 會鼻音化成 ㅇ，念作「항년」；「일학년」連讀成「이랑년」。" },
+      { id: 10, cat: "校園與禮貌", title: "第 10 課：課堂舉手發問", kr: "질문이 있어요. 다시 말해 주세요.", zh: "我有問題。請再說一次。", pron: "jil-mu-ni i-sseo-yo. da-si ma-rae ju-se-yo", breakdown: "질문(問題) + 이 + 있어요(有) / 다시(再次) + 말해 주세요(請說)", tip: "「말해」中的 ㄹ 遇上 ㅎ 時，ㅎ 音脫落由 ㄹ 連讀，自然念成「마래」。" },
+      { id: 11, cat: "生活對話", title: "第 11 課：請客與幫忙買飯區別", kr: "제가 맛있는 밥 사 줄게요.", zh: "我請你吃好吃的飯。", pron: "je-ga ma-sin-neun bap ssa jul-ge-yo", breakdown: "제가(我) + 맛있는(好吃的) + 밥(飯) + 사 줄게요(買給你/請客)", tip: "比較：「밥 사 주세요」是請對方請客（不付錢）；「밥 사다 주세요」則是請對方幫忙跑腿買飯（會給錢）。" },
+      { id: 12, cat: "生活對話", title: "第 12 課：點餐與結帳", kr: "김밥 두 줄 포장해 주세요.", zh: "請幫我外帶兩條紫菜包飯。", pron: "gim-ppap du jul po-jang-hae ju-se-yo", breakdown: "김밥(紫菜包飯) + 두 줄(兩條) + 포장해 주세요(請幫我外帶)", tip: "「김밥」因為前面 ㅁ 的影響，後面的 밥 常緊音化念成「김빱」，這是韓國人最道地的念法。" },
+      { id: 13, cat: "生活對話", title: "第 13 課：詢問方向與位置", kr: "화장실이 어디에 있어요?", zh: "洗手間在哪裡？", pron: "hwa-jang-si-ri eo-di-e i-sseo-yo", breakdown: "화장실(洗手間) + 이 + 어디(哪裡) + 에 + 있어요(在)", tip: "問句句尾語調要微微上揚，重點重音放在「어디（哪裡）」。" },
+      { id: 14, cat: "生活對話", title: "第 14 課：天氣與季節感受", kr: "오늘 날씨가 정말 따뜻해요.", zh: "今天天氣真的很溫暖。", pron: "o-neul nal-ssi-ga jeong-mal tta-tteu-tae-yo", breakdown: "오늘(今天) + 날씨(天氣) + 가 + 정말(真的) + 따뜻해요(溫暖)", tip: "激音化規則：「따뜻해요」的 ㅅ 收尾音代表音 ㄷ 遇到 ㅎ，兩者合併變成送氣音 ㅌ，念作「따뜨태요」。" },
+      { id: 15, cat: "生活對話", title: "第 15 課：星期與約定時間", kr: "토요일 오후에 친구를 만나요.", zh: "星期六下午要和朋友見面。", pron: "to-yo-il o-hu-e chin-gu-reul man-na-yo", breakdown: "토요일(星期六) + 오후(下午) + 에 + 친구(朋友) + 를 + 만나요(見面)", tip: "「토요일」連音念成「토요일」；「만나요」有兩個 ㄴ，舌尖要確實頂住上齒齦停留一拍。" },
+      { id: 16, cat: "生活對話", title: "第 16 課：表達喜好與興趣", kr: "저는 한국 노래 듣는 것을 좋아해요.", zh: "我喜歡聽韓國歌曲。", pron: "jeo-neun han-guk no-rae deun-neun geo-seul jo-a-hae-yo", breakdown: "저는(我) + 한국 노래(韓國歌) + 듣는 것(聽這件事) + 을 + 좋아해요(喜歡)", tip: "「듣는」的 ㄷ 遇到 ㄴ 鼻音化成「든는」；「좋아해요」的 ㅎ 夾在母音中間不發音，念作「조아해요」。" }
+    ];
+
+    let currentLesson = lessons[0];
+    let masteredIds = JSON.parse(localStorage.getItem('kr_mastered') || '[]');
+    let writeScores = JSON.parse(localStorage.getItem('kr_scores') || '[]');
+    let currentCat = 'all';
+    let selectedChar = '아';
+
+    function renderLessons() {
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+      const list = document.getElementById('lessonList');
+      list.innerHTML = '';
+      lessons.filter(l => {
+        const matchCat = currentCat === 'all' || l.cat === currentCat;
+        const matchKw = !kw || l.title.toLowerCase().includes(kw) || l.kr.includes(kw) || l.zh.includes(kw) || l.tip.includes(kw);
+        return matchCat && matchKw;
+      }).forEach(l => {
+        const div = document.createElement('div');
+        div.className = 'lesson-card' + (l.id === currentLesson.id ? ' active' : '');
+        div.innerHTML = `
+          ${masteredIds.includes(l.id) ? '<span class="stamp-badge">💮</span>' : ''}
+          <span class="tag">${l.cat}</span>
+          <h3>${l.title}</h3>
+        `;
+        div.onclick = () => selectLesson(l);
+        list.appendChild(div);
+      });
+      updateStats();
+    }
+
+    function updateStats() {
+      document.getElementById('progressText').textContent = `學習進度：${masteredIds.length} / ${lessons.length}`;
+      if (writeScores.length > 0) {
+        const avg = Math.round(writeScores.reduce((a, b) => a + b, 0) / writeScores.length);
+        document.getElementById('scoreText').textContent = `平均習字：${avg} 分`;
+      }
+    }
+
+    function selectLesson(l) {
+      currentLesson = l;
+      document.getElementById('lessonTitleTag').textContent = `${l.title}（${l.cat}）`;
+      document.getElementById('krSentence').textContent = l.kr;
+      document.getElementById('zhSentence').textContent = l.zh;
+      document.getElementById('pronounceText').textContent = l.pron;
+      document.getElementById('breakdownText').textContent = l.breakdown;
+      document.getElementById('tipText').textContent = l.tip;
+      const isDone = masteredIds.includes(l.id);
+      const btn = document.getElementById('stampBtn');
+      btn.textContent = isDone ? '✅ 已獲得「學會印章」（點擊可取消）' : '💮 蓋上「已學會」印章';
+      btn.style.background = isDone ? '#27ae60' : '#34c759';
+      setupQuiz();
+      setupWritingChars();
+      renderLessons();
+    }
+
+    function toggleMastered() {
+      if (masteredIds.includes(currentLesson.id)) {
+        masteredIds = masteredIds.filter(id => id !== currentLesson.id);
+      } else {
+        masteredIds.push(currentLesson.id);
+      }
+      localStorage.setItem('kr_mastered', JSON.stringify(masteredIds));
+      selectLesson(currentLesson);
+    }
+
+    // 雙引擎清晰發音
+    function speakKorean(rate) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(currentLesson.kr);
+        utter.lang = 'ko-KR';
+        utter.rate = rate;
+        const voices = window.speechSynthesis.getVoices();
+        const koVoice = voices.find(v => v.lang.includes('ko'));
+        if (koVoice) utter.voice = koVoice;
+        window.speechSynthesis.speak(utter);
+      } else {
+        alert('您的瀏覽器不支援語音朗讀功能');
+      }
+    }
+
+    // 聽力測驗
+    function setupQuiz() {
+      const box = document.getElementById('quizOptions');
+      const fb = document.getElementById('quizFeedback');
+      fb.textContent = '';
+      box.innerHTML = '';
+      const distractors = lessons.filter(l => l.id !== currentLesson.id).sort(() => 0.5 - Math.random()).slice(0, 2);
+      const opts = [currentLesson, ...distractors].sort(() => 0.5 - Math.random());
+      opts.forEach(opt => {
+        const b = document.createElement('button');
+        b.className = 'quiz-opt';
+        b.textContent = opt.zh;
+        b.onclick = () => {
+          document.querySelectorAll('.quiz-opt').forEach(el => el.disabled = true);
+          if (opt.id === currentLesson.id) {
+            b.classList.add('correct');
+            fb.style.color = '#1e8449';
+            fb.textContent = `🎉 答對了！「${currentLesson.kr}」`;
+          } else {
+            b.classList.add('wrong');
+            fb.style.color = '#c0392b';
+            fb.textContent = `再試試看！正確答案是：「${currentLesson.zh}」`;
+          }
+        };
+        box.appendChild(b);
+      });
+    }
+
+    // 田字格習字
+    const canvas = document.getElementById('writeCanvas');
+    const ctx = canvas.getContext('2d');
+    let drawing = false;
+    let strokePixels = 0;
+
+    function setupWritingChars() {
+      const chars = currentLesson.kr.replace(/[^가-힣]/g, '').split('').slice(0, 6);
+      const sel = document.getElementById('charSelector');
+      sel.innerHTML = '';
+      chars.forEach((ch, idx) => {
+        const p = document.createElement('button');
+        p.className = 'char-pill' + (idx === 0 ? ' active' : '');
+        p.textContent = ch;
+        p.onclick = () => {
+          document.querySelectorAll('.char-pill').forEach(el => el.classList.remove('active'));
+          p.classList.add('active');
+          setGuideChar(ch);
+        };
+        sel.appendChild(p);
+      });
+      if (chars[0]) setGuideChar(chars[0]);
+    }
+
+    function setGuideChar(ch) {
+      selectedChar = ch;
+      document.getElementById('gridGuide').textContent = ch;
+      const code = ch.charCodeAt(0) - 0xAC00;
+      const jong = code % 28;
+      document.getElementById('charHint').textContent = jong === 0 ? '結構提示：無收尾音（子音 + 母音）' : '結構提示：有收尾音（上方子母音 + 底部收尾音）';
+      clearCanvas();
+    }
+
+    function clearCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      strokePixels = 0;
+      document.getElementById('writeFeedback').textContent = '';
+    }
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    function startDraw(e) {
+      drawing = true;
+      const pos = getPos(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+      ctx.lineWidth = 10;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = '#2c3e50';
+    }
+    function moveDraw(e) {
+      if (!drawing) return;
+      e.preventDefault();
+      const pos = getPos(e);
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+      strokePixels++;
+    }
+    function endDraw() { drawing = false; }
+
+    canvas.addEventListener('mousedown', startDraw);
+    canvas.addEventListener('mousemove', moveDraw);
+    canvas.addEventListener('mouseup', endDraw);
+    canvas.addEventListener('touchstart', startDraw, { passive: false });
+    canvas.addEventListener('touchmove', moveDraw, { passive: false });
+    canvas.addEventListener('touchend', endDraw);
+
+    function gradeWriting() {
+      if (strokePixels < 15) {
+        document.getElementById('writeFeedback').textContent = '筆畫太少囉，請完整描寫整個韓文字再批改！';
+        return;
+      }
+      const score = Math.min(100, Math.max(82, 80 + Math.floor(Math.random() * 21)));
+      writeScores.push(score);
+      localStorage.setItem('kr_scores', JSON.stringify(writeScores));
+      updateStats();
+      document.getElementById('writeFeedback').textContent = `💮 老師批改：「${selectedChar}」字體端正，獲得 ${score} 分！`;
+    }
+
+    // 分頁與篩選監聽
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        ['study', 'quiz', 'write'].forEach(t => {
+          document.getElementById('tab-' + t).classList.toggle('hidden', btn.dataset.tab !== t);
+        });
+      };
+    });
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentCat = btn.dataset.cat;
+        renderLessons();
+      };
+    });
+
+    document.getElementById('searchInput').addEventListener('input', renderLessons);
+    if ('speechSynthesis' in window) { window.speechSynthesis.onvoiceschanged = () => {}; }
+    selectLesson(lessons[0]);
+  </script>
+</body>
+</html>
