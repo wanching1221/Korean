@@ -32,10 +32,7 @@
       --shadow-card: 0 6px 20px rgba(72, 56, 40, 0.06);
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
@@ -48,12 +45,8 @@
       line-height: 1.55;
     }
 
-    .app-shell {
-      max-width: 1080px;
-      margin: 0 auto;
-    }
+    .app-shell { max-width: 1080px; margin: 0 auto; }
 
-    /* 頂部大書包標題區 */
     .hero-header {
       background: var(--bg-card);
       border: 1.5px solid var(--border-line);
@@ -62,739 +55,205 @@
       box-shadow: var(--shadow-card);
       margin-bottom: 16px;
     }
-
-    .hero-top {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
+    .hero-top { display: flex; align-items: center; gap: 14px; }
     .bag-badge {
-      width: 54px;
-      height: 54px;
-      border-radius: 16px;
+      width: 54px; height: 54px; border-radius: 16px;
       background: linear-gradient(145deg, #F37556, #D95334);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 30px;
-      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 30px; flex-shrink: 0;
       box-shadow: 0 4px 10px rgba(217, 83, 52, 0.25);
     }
-
-    .hero-title-wrap {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .hero-title-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .hero-title {
-      margin: 0;
-      font-size: 1.35rem;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      color: var(--ink-main);
-    }
-
+    .hero-title-wrap { flex: 1; min-width: 0; }
+    .hero-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .hero-title { margin: 0; font-size: 1.35rem; font-weight: 900; letter-spacing: -0.02em; color: var(--ink-main); }
     .grade-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: #E7F5EC;
-      color: #1E7E3E;
-      font-family: 'Noto Sans KR', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 700;
+      display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px;
+      background: #E7F5EC; color: #1E7E3E; font-family: 'Noto Sans KR', sans-serif;
+      font-size: 0.78rem; font-weight: 700;
     }
-
-    .hero-subtitle {
-      margin: 4px 0 0;
-      font-size: 0.85rem;
-      color: var(--ink-sub);
-    }
-
+    .hero-subtitle { margin: 4px 0 0; font-size: 0.85rem; color: var(--ink-sub); }
     .hero-stats-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--border-line);
+      display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+      margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border-line);
     }
-
     .stat-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--bg-soft);
-      padding: 6px 12px;
-      border-radius: 12px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--ink-main);
+      display: inline-flex; align-items: center; gap: 6px; background: var(--bg-soft);
+      padding: 6px 12px; border-radius: 12px; font-size: 0.84rem; font-weight: 700;
     }
+    .stat-chip span.num { color: var(--accent-coral); font-weight: 900; }
 
-    .stat-chip span.num {
-      color: var(--accent-coral);
-      font-weight: 900;
-    }
-
-    /* 階段篩選列 */
-    .filter-bar {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 14px;
-      scrollbar-width: none;
-    }
-    .filter-bar::-webkit-scrollbar {
-      display: none;
-    }
-
+    .filter-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; scrollbar-width: none; }
+    .filter-bar::-webkit-scrollbar { display: none; }
     .filter-btn {
-      border: 1.5px solid var(--border-line);
-      background: var(--bg-card);
-      color: var(--ink-sub);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.18s ease;
+      border: 1.5px solid var(--border-line); background: var(--bg-card); color: var(--ink-sub);
+      padding: 7px 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 700;
+      cursor: pointer; white-space: nowrap; transition: all 0.18s ease;
     }
+    .filter-btn.active { background: var(--ink-main); color: #FFFFFF; border-color: var(--ink-main); }
 
-    .filter-btn.active {
-      background: var(--ink-main);
-      color: #FFFFFF;
-      border-color: var(--ink-main);
-    }
+    .workspace { display: grid; grid-template-columns: 310px 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 820px) { .workspace { grid-template-columns: 1fr; } }
 
-    /* 主版面：手機上下、寬螢幕左右 */
-    .workspace {
-      display: grid;
-      grid-template-columns: 310px 1fr;
-      gap: 16px;
-      align-items: start;
-    }
-
-    @media (max-width: 820px) {
-      .workspace {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* 課程目錄區 */
     .sidebar-panel {
-      background: var(--bg-card);
-      border: 1.5px solid var(--border-line);
-      border-radius: 20px;
-      padding: 14px;
-      box-shadow: var(--shadow-card);
+      background: var(--bg-card); border: 1.5px solid var(--border-line);
+      border-radius: 20px; padding: 14px; box-shadow: var(--shadow-card);
     }
-
     .search-box {
-      width: 100%;
-      padding: 9px 12px;
-      border: 1.5px solid var(--border-line);
-      border-radius: 12px;
-      background: var(--bg-paper);
-      font-size: 0.88rem;
-      color: var(--ink-main);
-      margin-bottom: 10px;
-      outline: none;
+      width: 100%; padding: 9px 12px; border: 1.5px solid var(--border-line);
+      border-radius: 12px; background: var(--bg-paper); font-size: 0.88rem;
+      color: var(--ink-main); margin-bottom: 10px; outline: none;
     }
-    .search-box:focus {
-      border-color: var(--accent-coral);
-    }
-
-    .lesson-list {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-      max-height: 540px;
-      overflow-y: auto;
-      padding-right: 2px;
-    }
-
-    @media (max-width: 820px) {
-      .lesson-list {
-        grid-template-columns: repeat(2, 1fr);
-        max-height: 230px;
-      }
-    }
-
+    .search-box:focus { border-color: var(--accent-coral); }
+    .lesson-list { display: grid; grid-template-columns: 1fr; gap: 8px; max-height: 540px; overflow-y: auto; padding-right: 2px; }
+    @media (max-width: 820px) { .lesson-list { grid-template-columns: repeat(2, 1fr); max-height: 230px; } }
     .lesson-item {
-      text-align: left;
-      background: #FCF9F4;
-      border: 1.5px solid var(--border-line);
-      border-radius: 14px;
-      padding: 10px 12px;
-      cursor: pointer;
-      transition: all 0.16s ease;
-      position: relative;
+      text-align: left; background: #FCF9F4; border: 1.5px solid var(--border-line);
+      border-radius: 14px; padding: 10px 12px; cursor: pointer; transition: all 0.16s ease;
     }
-
-    .lesson-item:hover {
-      border-color: #D2C3B0;
-    }
-
     .lesson-item.active {
-      background: #FFF4EE;
-      border-color: var(--accent-coral);
+      background: #FFF4EE; border-color: var(--accent-coral);
       box-shadow: 0 3px 10px rgba(232, 106, 66, 0.14);
     }
+    .lesson-tag-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .lesson-stage-tag { font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: #FDE8DF; color: #C84B25; }
+    .lesson-done-badge { font-size: 0.75rem; color: var(--accent-green); font-weight: 900; }
+    .lesson-item-title { font-size: 0.88rem; font-weight: 800; color: var(--ink-main); line-height: 1.35; }
 
-    .lesson-tag-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 4px;
-    }
-
-    .lesson-stage-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: #FDE8DF;
-      color: #C84B25;
-    }
-
-    .lesson-done-badge {
-      font-size: 0.75rem;
-      color: var(--accent-green);
-      font-weight: 900;
-    }
-
-    .lesson-item-title {
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: var(--ink-main);
-      line-height: 1.35;
-    }
-
-    /* 右側學習主卡片 */
     .main-card {
-      background: var(--bg-card);
-      border: 1.5px solid var(--border-line);
-      border-radius: 22px;
-      padding: 18px;
-      box-shadow: var(--shadow-card);
+      background: var(--bg-card); border: 1.5px solid var(--border-line);
+      border-radius: 22px; padding: 18px; box-shadow: var(--shadow-card);
     }
 
+    /* 4 個模式分頁 */
     .mode-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      background: var(--bg-soft);
-      padding: 5px;
-      border-radius: 14px;
-      margin-bottom: 16px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      background: var(--bg-soft); padding: 5px; border-radius: 14px; margin-bottom: 16px;
     }
-
     .mode-tab {
-      border: none;
-      background: transparent;
-      padding: 9px 8px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: var(--ink-sub);
-      cursor: pointer;
-      transition: all 0.16s ease;
+      border: none; background: transparent; padding: 9px 4px; border-radius: 10px;
+      font-size: 0.8rem; font-weight: 800; color: var(--ink-sub); cursor: pointer;
+      transition: all 0.16s ease; white-space: nowrap;
     }
+    .mode-tab.active { background: var(--bg-card); color: var(--ink-main); box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
 
-    .mode-tab.active {
-      background: var(--bg-card);
-      color: var(--ink-main);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-    }
-
-    /* 核心句子黑板卡 */
     .sentence-board {
-      background: #FAF5EC;
-      border: 1.5px solid #EAE0D0;
-      border-radius: 18px;
-      padding: 20px 16px;
-      text-align: center;
-      margin-bottom: 16px;
+      background: #FAF5EC; border: 1.5px solid #EAE0D0; border-radius: 18px;
+      padding: 20px 16px; text-align: center; margin-bottom: 16px;
     }
-
-    .board-meta {
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: var(--accent-coral);
-      margin-bottom: 8px;
-    }
-
+    .board-meta { font-size: 0.84rem; font-weight: 800; color: var(--accent-coral); margin-bottom: 8px; }
     .kr-main-sentence {
-      font-family: 'Noto Sans KR', sans-serif;
-      font-size: clamp(1.65rem, 5vw, 2.25rem);
-      font-weight: 900;
-      color: var(--ink-main);
-      margin: 4px 0 6px;
-      letter-spacing: 0.01em;
-      word-break: keep-all;
+      font-family: 'Noto Sans KR', sans-serif; font-size: clamp(1.65rem, 5vw, 2.25rem);
+      font-weight: 900; color: var(--ink-main); margin: 4px 0 6px; word-break: keep-all;
     }
-
-    .zh-translation {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--ink-sub);
-      margin-bottom: 16px;
-    }
-
-    .audio-btn-group {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
+    .zh-translation { font-size: 1rem; font-weight: 700; color: var(--ink-sub); margin-bottom: 16px; }
+    .audio-btn-group { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
     .btn-speak-normal {
-      background: var(--accent-coral);
-      color: #FFFFFF;
-      border: none;
-      padding: 10px 18px;
-      border-radius: 12px;
-      font-size: 0.92rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      background: var(--accent-coral); color: #FFFFFF; border: none; padding: 10px 18px;
+      border-radius: 12px; font-size: 0.92rem; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
       box-shadow: 0 4px 12px rgba(232, 106, 66, 0.25);
     }
-
-    .btn-speak-normal:active {
-      transform: scale(0.97);
-    }
-
     .btn-speak-slow {
-      background: #FFFFFF;
-      color: var(--ink-main);
-      border: 1.5px solid var(--border-line);
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      background: #FFFFFF; color: var(--ink-main); border: 1.5px solid var(--border-line);
+      padding: 10px 16px; border-radius: 12px; font-size: 0.9rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
     }
 
-    /* 資訊方塊 */
-    .info-box {
-      border-radius: 14px;
-      padding: 13px 15px;
-      margin-bottom: 12px;
-      border: 1px solid transparent;
-    }
+    .info-box { border-radius: 14px; padding: 13px 15px; margin-bottom: 12px; border: 1px solid transparent; }
+    .info-box.pron { background: var(--bg-blue-soft); border-color: #D6E6F5; }
+    .info-box.breakdown { background: var(--bg-green-soft); border-color: #CDEBD7; }
+    .info-box.tip { background: #F0F6FC; border-color: #D4E4F4; }
+    .info-box-title { font-size: 0.88rem; font-weight: 900; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+    .info-box-body { font-size: 0.92rem; color: var(--ink-main); }
 
-    .info-box.pron {
-      background: var(--bg-blue-soft);
-      border-color: #D6E6F5;
-    }
-
-    .info-box.breakdown {
-      background: var(--bg-green-soft);
-      border-color: #CDEBD7;
-    }
-
-    .info-box.tip {
-      background: #F0F6FC;
-      border-color: #D4E4F4;
-    }
-
-    .info-box-title {
-      font-size: 0.88rem;
-      font-weight: 900;
-      margin-bottom: 4px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .info-box-body {
-      font-size: 0.92rem;
-      color: var(--ink-main);
-      font-family: 'Noto Sans TC', 'Noto Sans KR', sans-serif;
-    }
-
-    /* 單字拆解發音卡片 */
-    .section-heading {
-      font-size: 1rem;
-      font-weight: 900;
-      margin: 18px 0 10px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--ink-main);
-    }
-
-    .vocab-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
+    .section-heading { font-size: 1rem; font-weight: 900; margin: 18px 0 10px; display: flex; align-items: center; gap: 6px; }
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin-bottom: 14px; }
     .vocab-card {
-      background: #FFFFFF;
-      border: 1.5px solid var(--border-line);
-      border-radius: 14px;
-      padding: 12px 14px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      position: relative;
+      background: #FFFFFF; border: 1.5px solid var(--border-line); border-radius: 14px;
+      padding: 12px 14px; cursor: pointer; position: relative;
     }
+    .vocab-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .vocab-kr { font-family: 'Noto Sans KR', sans-serif; font-size: 1.2rem; font-weight: 900; }
+    .vocab-pos { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--bg-soft); color: var(--ink-sub); }
+    .vocab-zh { font-size: 0.92rem; font-weight: 800; color: var(--accent-coral); margin-bottom: 4px; }
+    .vocab-note { font-size: 0.8rem; color: var(--ink-sub); padding-right: 22px; }
+    .vocab-speaker { position: absolute; right: 12px; bottom: 10px; font-size: 0.95rem; opacity: 0.75; }
 
-    .vocab-card:hover {
-      border-color: var(--accent-coral);
-      transform: translateY(-1px);
-    }
+    .table-wrap { overflow-x: auto; border: 1.5px solid var(--border-line); border-radius: 14px; margin-bottom: 16px; }
+    .confuse-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; background: #FFFFFF; }
+    .confuse-table th { background: var(--bg-soft); font-weight: 900; text-align: left; padding: 10px 12px; border-bottom: 1.5px solid var(--border-line); white-space: nowrap; }
+    .confuse-table td { padding: 10px 12px; border-bottom: 1px solid #EFE8DC; vertical-align: top; }
+    .confuse-kr-btn { font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: 1rem; color: var(--ink-main); background: none; border: none; padding: 0; cursor: pointer; }
 
-    .vocab-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 4px;
-    }
-
-    .vocab-kr {
-      font-family: 'Noto Sans KR', sans-serif;
-      font-size: 1.2rem;
-      font-weight: 900;
-      color: var(--ink-main);
-    }
-
-    .vocab-pos {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: var(--bg-soft);
-      color: var(--ink-sub);
-    }
-
-    .vocab-zh {
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: var(--accent-coral);
-      margin-bottom: 4px;
-    }
-
-    .vocab-note {
-      font-size: 0.8rem;
-      color: var(--ink-sub);
-      padding-right: 22px;
-    }
-
-    .vocab-speaker {
-      position: absolute;
-      right: 12px;
-      bottom: 10px;
-      font-size: 0.95rem;
-      opacity: 0.75;
-    }
-
-    /* 容易混淆對照表 */
-    .table-wrap {
-      overflow-x: auto;
-      border: 1.5px solid var(--border-line);
-      border-radius: 14px;
-      margin-bottom: 16px;
-    }
-
-    .confuse-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-      background: #FFFFFF;
-    }
-
-    .confuse-table th {
-      background: var(--bg-soft);
-      color: var(--ink-main);
-      font-weight: 900;
-      text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1.5px solid var(--border-line);
-      white-space: nowrap;
-    }
-
-    .confuse-table td {
-      padding: 10px 12px;
-      border-bottom: 1px solid #EFE8DC;
-      vertical-align: top;
-    }
-
-    .confuse-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    .confuse-kr-btn {
-      font-family: 'Noto Sans KR', sans-serif;
-      font-weight: 900;
-      font-size: 1rem;
-      color: var(--ink-main);
-      background: none;
-      border: none;
-      padding: 0;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      text-align: left;
-    }
-
-    /* 延伸例句 */
-    .ext-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
+    .ext-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
     .ext-item {
-      background: #FCF9F4;
-      border: 1.5px solid var(--border-line);
-      border-radius: 14px;
-      padding: 11px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+      background: #FCF9F4; border: 1.5px solid var(--border-line); border-radius: 14px;
+      padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
-
-    .ext-kr {
-      font-family: 'Noto Sans KR', sans-serif;
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--ink-main);
-    }
-
-    .ext-roman {
-      font-size: 0.78rem;
-      color: var(--accent-coral);
-      font-weight: 600;
-    }
-
-    .ext-zh {
-      font-size: 0.86rem;
-      color: var(--ink-sub);
-    }
-
+    .ext-kr { font-family: 'Noto Sans KR', sans-serif; font-size: 1.05rem; font-weight: 800; }
+    .ext-roman { font-size: 0.78rem; color: var(--accent-coral); font-weight: 600; }
+    .ext-zh { font-size: 0.86rem; color: var(--ink-sub); }
     .ext-play-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1.5px solid var(--border-line);
-      background: #FFFFFF;
-      font-size: 1rem;
-      cursor: pointer;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--border-line);
+      background: #FFFFFF; font-size: 1rem; cursor: pointer; flex-shrink: 0;
     }
 
-    /* 蓋章按鈕 */
+    /* 對話練習分頁專屬樣式 */
+    .dialog-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .dialog-count-badge { background: #FFF4EE; color: var(--accent-coral); border: 1px solid #F7CBB8; padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 800; }
+    .dialog-list { display: flex; flex-direction: column; gap: 12px; max-height: 620px; overflow-y: auto; padding-right: 2px; }
+    .dialog-card {
+      background: #FCF9F4; border: 1.5px solid var(--border-line); border-radius: 16px; padding: 14px;
+    }
+    .dialog-top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
+    .dialog-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 26px; height: 26px; border-radius: 8px; background: var(--ink-main);
+      color: #FFF; font-size: 0.76rem; font-weight: 900; margin-right: 6px;
+    }
+    .dialog-kr { font-family: 'Noto Sans KR', sans-serif; font-size: 1.15rem; font-weight: 900; color: var(--ink-main); }
+    .dialog-zh { font-size: 0.94rem; font-weight: 700; color: var(--ink-sub); margin-top: 2px; }
+    .dialog-roman { font-size: 0.82rem; color: var(--accent-coral); font-weight: 700; margin-top: 4px; }
+    .dialog-parse {
+      margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: #FFFFFF;
+      border: 1px solid #E9E0D3; font-size: 0.83rem; color: var(--ink-main); line-height: 1.5;
+    }
+    .dialog-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .mini-play-btn {
+      border: 1.5px solid var(--border-line); background: #FFFFFF; border-radius: 10px;
+      padding: 6px 9px; font-size: 0.8rem; font-weight: 800; cursor: pointer;
+    }
+    .mini-play-btn.normal { background: var(--accent-coral); color: #FFF; border-color: var(--accent-coral); }
+
     .stamp-btn {
-      width: 100%;
-      background: var(--accent-green);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 14px;
-      padding: 13px;
-      font-size: 0.98rem;
-      font-weight: 900;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(46, 184, 92, 0.25);
+      width: 100%; background: var(--accent-green); color: #FFFFFF; border: none;
+      border-radius: 14px; padding: 13px; font-size: 0.98rem; font-weight: 900; cursor: pointer;
     }
+    .stamp-btn.completed { background: #229648; }
 
-    .stamp-btn.completed {
-      background: #229648;
-    }
+    .quiz-card { text-align: center; padding: 16px 8px; }
+    .quiz-options { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 16px; text-align: left; }
+    .quiz-opt-btn { background: #FFFFFF; border: 1.5px solid var(--border-line); border-radius: 14px; padding: 13px 16px; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+    .quiz-opt-btn.correct { background: #E6F8EC; border-color: var(--accent-green); color: #166534; }
+    .quiz-opt-btn.wrong { background: #FEECEC; border-color: #EF4444; color: #991B1B; }
 
-    /* 聽力測驗模式 */
-    .quiz-card {
-      text-align: center;
-      padding: 16px 8px;
-    }
-
-    .quiz-options {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin-top: 16px;
-      text-align: left;
-    }
-
-    .quiz-opt-btn {
-      background: #FFFFFF;
-      border: 1.5px solid var(--border-line);
-      border-radius: 14px;
-      padding: 13px 16px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--ink-main);
-      cursor: pointer;
-    }
-
-    .quiz-opt-btn.correct {
-      background: #E6F8EC;
-      border-color: var(--accent-green);
-      color: #166534;
-    }
-
-    .quiz-opt-btn.wrong {
-      background: #FEECEC;
-      border-color: #EF4444;
-      color: #991B1B;
-    }
-
-    /* 田字格習字簿模式 */
-    .char-selector {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .char-pill {
-      font-family: 'Noto Sans KR', sans-serif;
-      font-size: 1.25rem;
-      font-weight: 900;
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border-line);
-      background: #FFFFFF;
-      cursor: pointer;
-    }
-
-    .char-pill.active {
-      background: var(--accent-coral);
-      color: #FFFFFF;
-      border-color: var(--accent-coral);
-    }
-
-    .struct-hint {
-      background: var(--bg-yellow-soft);
-      border: 1px solid #F3DFAA;
-      border-radius: 12px;
-      padding: 9px 12px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      text-align: center;
-      margin-bottom: 12px;
-    }
-
-    .canvas-stage {
-      position: relative;
-      width: 260px;
-      height: 260px;
-      margin: 0 auto 14px;
-      background: #FFFFFF;
-      border: 2.5px solid #D65A38;
-      border-radius: 16px;
-      overflow: hidden;
-      touch-action: none;
-    }
-
-    .tian-grid-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
-
-    .guide-char-overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Noto Sans KR', sans-serif;
-      font-size: 175px;
-      font-weight: 700;
-      color: rgba(214, 90, 56, 0.16);
-      pointer-events: none;
-      user-select: none;
-    }
-
-    #drawCanvas {
-      position: absolute;
-      inset: 0;
-      width: 260px;
-      height: 260px;
-      cursor: crosshair;
-    }
-
-    .write-controls {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .ctrl-btn {
-      padding: 8px 14px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border-line);
-      background: #FFFFFF;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .ctrl-btn.primary {
-      background: var(--accent-coral);
-      color: #FFFFFF;
-      border-color: var(--accent-coral);
-    }
-
-    .score-result {
-      text-align: center;
-      padding: 12px;
-      border-radius: 14px;
-      background: #FFF5F2;
-      border: 1.5px dashed var(--accent-coral);
-      display: none;
-    }
-
-    .score-stamp {
-      display: inline-block;
-      padding: 4px 12px;
-      border: 2px solid #D9381E;
-      color: #D9381E;
-      border-radius: 999px;
-      font-family: 'Noto Sans KR', sans-serif;
-      font-weight: 900;
-      font-size: 0.95rem;
-      transform: rotate(-3deg);
-      margin-bottom: 6px;
-    }
+    .char-selector { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .char-pill { font-family: 'Noto Sans KR', sans-serif; font-size: 1.25rem; font-weight: 900; width: 44px; height: 44px; border-radius: 12px; border: 1.5px solid var(--border-line); background: #FFFFFF; cursor: pointer; }
+    .char-pill.active { background: var(--accent-coral); color: #FFFFFF; border-color: var(--accent-coral); }
+    .struct-hint { background: var(--bg-yellow-soft); border: 1px solid #F3DFAA; border-radius: 12px; padding: 9px 12px; font-size: 0.85rem; font-weight: 700; text-align: center; margin-bottom: 12px; }
+    .canvas-stage { position: relative; width: 260px; height: 260px; margin: 0 auto 14px; background: #FFFFFF; border: 2.5px solid #D65A38; border-radius: 16px; overflow: hidden; touch-action: none; }
+    .tian-grid-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .guide-char-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'Noto Sans KR', sans-serif; font-size: 175px; font-weight: 700; color: rgba(214, 90, 56, 0.16); pointer-events: none; user-select: none; }
+    #drawCanvas { position: absolute; inset: 0; width: 260px; height: 260px; cursor: crosshair; }
+    .write-controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .ctrl-btn { padding: 8px 14px; border-radius: 10px; border: 1.5px solid var(--border-line); background: #FFFFFF; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
+    .ctrl-btn.primary { background: var(--accent-coral); color: #FFFFFF; border-color: var(--accent-coral); }
+    .score-result { text-align: center; padding: 12px; border-radius: 14px; background: #FFF5F2; border: 1.5px dashed var(--accent-coral); display: none; }
+    .score-stamp { display: inline-block; padding: 4px 12px; border: 2px solid #D9381E; color: #D9381E; border-radius: 999px; font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: 0.95rem; transform: rotate(-3deg); margin-bottom: 6px; }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- 頂部大書包標題區 -->
     <header class="hero-header">
       <div class="hero-top">
         <div class="bag-badge" aria-hidden="true">🎒</div>
@@ -803,7 +262,7 @@
             <h1 class="hero-title">韓國小一國語教室</h1>
             <span class="grade-pill">초등 1학년 국어</span>
           </div>
-          <p class="hero-subtitle">從 40 音拼讀、基礎收尾音到課本生活短句</p>
+          <p class="hero-subtitle">從 40 音拼讀、基礎收尾音到課本生活短句與對話練習</p>
         </div>
       </div>
       <div class="hero-stats-row">
@@ -812,7 +271,6 @@
       </div>
     </header>
 
-    <!-- 階段篩選按鈕列 -->
     <nav class="filter-bar" aria-label="課程階段篩選">
       <button class="filter-btn active" data-stage="all">全部課程 (16)</button>
       <button class="filter-btn" data-stage="基礎拼音">基礎拼音</button>
@@ -822,23 +280,21 @@
       <button class="filter-btn" data-stage="家庭與童話">家庭與童話</button>
     </nav>
 
-    <!-- 主工作區 -->
     <main class="workspace">
-      <!-- 左側／上方課程選單 -->
       <aside class="sidebar-panel">
         <input type="search" id="searchInput" class="search-box" placeholder="搜尋課文、單字或中文意思..." />
         <div class="lesson-list" id="lessonList"></div>
       </aside>
 
-      <!-- 右側／下方學習主畫面 -->
       <section class="main-card">
         <div class="mode-tabs">
           <button class="mode-tab active" data-mode="study">📖 課文解析</button>
+          <button class="mode-tab" data-mode="dialog">💬 對話練習</button>
           <button class="mode-tab" data-mode="listen">🎧 聽力測驗</button>
           <button class="mode-tab" data-mode="write">✍️ 田字格習字</button>
         </div>
 
-        <!-- 1. 課文解析分頁 -->
+        <!-- 1. 課文解析 -->
         <div id="viewStudy">
           <div class="sentence-board">
             <div class="board-meta" id="lessonMeta"></div>
@@ -854,7 +310,6 @@
             <div class="info-box-title">🗣️ 實際發音標示</div>
             <div class="info-box-body" id="pronDetail"></div>
           </div>
-
           <div class="info-box breakdown">
             <div class="info-box-title">🧩 單字與結構拆解</div>
             <div class="info-box-body" id="structureDetail"></div>
@@ -871,13 +326,7 @@
           <h2 class="section-heading">⚖️ 容易混淆的發音／詞彙對照表</h2>
           <div class="table-wrap">
             <table class="confuse-table">
-              <thead>
-                <tr>
-                  <th>韓文拼寫</th>
-                  <th>中文意思</th>
-                  <th>發音規則與字形辨析重點</th>
-                </tr>
-              </thead>
+              <thead><tr><th>韓文拼寫</th><th>中文意思</th><th>發音規則與字形辨析重點</th></tr></thead>
               <tbody id="confuseBody"></tbody>
             </table>
           </div>
@@ -888,7 +337,17 @@
           <button class="stamp-btn" id="btnStamp">💮 蓋上「已學會」印章</button>
         </div>
 
-        <!-- 2. 聽力測驗分頁 -->
+        <!-- 2. 對話練習 -->
+        <div id="viewDialog" style="display:none;">
+          <div class="dialog-header">
+            <div class="board-meta" id="dialogTitle" style="margin:0;">💬 本課生活對話練習</div>
+            <span class="dialog-count-badge" id="dialogCountBadge">共 0 句</span>
+          </div>
+          <input type="search" id="dialogSearchInput" class="search-box" placeholder="搜尋本課對話的韓文或中文..." />
+          <div class="dialog-list" id="dialogList"></div>
+        </div>
+
+        <!-- 3. 聽力測驗 -->
         <div id="viewListen" style="display:none;">
           <div class="quiz-card">
             <div class="board-meta">🎧 盲聽挑戰：仔細聽韓語句子，選出正確的中文意思</div>
@@ -901,12 +360,11 @@
           </div>
         </div>
 
-        <!-- 3. 田字格習字分頁 -->
+        <!-- 4. 田字格習字 -->
         <div id="viewWrite" style="display:none;">
-          <div class="board-meta" style="text-align:center; margin-bottom:10px;">✍️ 點選下方韓文字進行放大描寫練習</div>
+          <div class="board-meta" style="text-align:center; margin-bottom:10px;">✍️ 點選下方韓文字進行放大描寫練習（細筆尖 7px）</div>
           <div class="char-selector" id="charSelector"></div>
           <div class="struct-hint" id="charStructHint"></div>
-
           <div class="canvas-stage">
             <svg class="tian-grid-svg" viewBox="0 0 260 260">
               <line x1="130" y1="0" x2="130" y2="260" stroke="#E8B8A8" stroke-width="1.5" stroke-dasharray="6,6" />
@@ -915,13 +373,11 @@
             <div class="guide-char-overlay" id="guideChar">아</div>
             <canvas id="drawCanvas" width="260" height="260"></canvas>
           </div>
-
           <div class="write-controls">
             <button class="ctrl-btn" id="btnToggleGuide">👁️ 隱藏底字（默寫）</button>
             <button class="ctrl-btn" id="btnClearCanvas">🧹 清除重寫</button>
             <button class="ctrl-btn primary" id="btnGradeWriting">💯 老師打分數</button>
           </div>
-
           <div class="score-result" id="scoreResult">
             <div class="score-stamp" id="scoreStamp">참 잘했어요! 100점</div>
             <div id="scoreComment" style="font-size:0.9rem; font-weight:700;"></div>
@@ -934,11 +390,8 @@
   <script>
     const lessons = [
       {
-        id: 1,
-        stage: "基礎拼音",
-        title: "第 1 課：無收尾音基礎拼音",
-        kr: "아기가 우유를 마셔요.",
-        zh: "寶寶喝牛奶。",
+        id: 1, stage: "基礎拼音", title: "第 1 課：無收尾音基礎拼音",
+        kr: "아기가 우유를 마셔요.", zh: "寶寶喝牛奶。",
         roman: "a-gi-ga u-yu-reul ma-syeo-yo",
         breakdown: "아기(寶寶) + 가(主格助詞) + 우유(牛奶) + 를(受格助詞) + 마셔요(喝)",
         tip: "無收尾音的音節發音時嘴型要清楚到位，特別注意圓唇母音 ㅜ（嘴唇向前嘟起）與 ㅠ（先發 i 再滑向 u）的區別喔！",
@@ -959,11 +412,8 @@
         ]
       },
       {
-        id: 2,
-        stage: "基礎拼音",
-        title: "第 2 課：基本母音與身體部位",
-        kr: "코와 입이 있어요.",
-        zh: "有鼻子和嘴巴。",
+        id: 2, stage: "基礎拼音", title: "第 2 課：基本母音與身體部位",
+        kr: "코와 입이 있어요.", zh: "有鼻子和嘴巴。",
         roman: "ko-wa i-bi i-sseo-yo",
         breakdown: "코(鼻子) + 와(和) + 입(嘴巴) + 이(主格助詞) + 있어요(有)",
         tip: "「입이」遇到母音助詞 이 時會發生連音，唸成 [이비]；「있어요」的雙收尾音 ㅆ 也會連到後面唸成 [이써요]。",
@@ -984,11 +434,8 @@
         ]
       },
       {
-        id: 3,
-        stage: "基礎拼音",
-        title: "第 3 課：複合母音 ㅐ / ㅔ / ㅚ",
-        kr: "내일 친구와 놀아요.",
-        zh: "明天和朋友一起玩。",
+        id: 3, stage: "基礎拼音", title: "第 3 課：複合母音 ㅐ / ㅔ / ㅚ",
+        kr: "내일 친구와 놀아요.", zh: "明天和朋友一起玩。",
         roman: "nae-il chin-gu-wa no-ra-yo",
         breakdown: "내일(明天) + 친구(朋友) + 와(和) + 놀아요(玩)",
         tip: "現代韓語口語中 ㅐ 與 ㅔ 的發音幾乎相同，但拼寫絕對不能寫錯，「明天」固定寫作 내일。",
@@ -1009,11 +456,8 @@
         ]
       },
       {
-        id: 4,
-        stage: "收尾音",
-        title: "第 4 課：鼻音收尾音 ㄴ / ㅁ / ㅇ",
-        kr: "엄마가 김밥을 만들어요.",
-        zh: "媽媽做紫菜包飯。",
+        id: 4, stage: "收尾音", title: "第 4 課：鼻音收尾音 ㄴ / ㅁ / ㅇ",
+        kr: "엄마가 김밥을 만들어요.", zh: "媽媽做紫菜包飯。",
         roman: "eom-ma-ga gim-pa-beul man-deu-reo-yo",
         breakdown: "엄마(媽媽) + 가(主格) + 김밥(紫菜包飯) + 을(受格) + 만들어요(製作)",
         tip: "收尾音 ㅁ 必須緊閉雙唇（엄、김），而 김밥 中的 밥 受前字收尾音影響，口語常唸成緊音 [김빱]。",
@@ -1034,11 +478,8 @@
         ]
       },
       {
-        id: 5,
-        stage: "收尾音",
-        title: "第 5 課：流音收尾音 ㄹ 連讀",
-        kr: "하늘에 별이 반짝여요.",
-        zh: "天空中的星星閃閃發亮。",
+        id: 5, stage: "收尾音", title: "第 5 課：流音收尾音 ㄹ 連讀",
+        kr: "하늘에 별이 반짝여요.", zh: "天空中的星星閃閃發亮。",
         roman: "ha-neu-re byeo-ri ban-jja-gyeo-yo",
         breakdown: "하늘(天空) + 에(在) + 별(星星) + 이(主格) + 반짝여요(閃耀)",
         tip: "收尾音 ㄹ 遇到後面以 ㅇ 開頭的助詞（에、이）時，會直接滑過去變成輕彈舌音 r，唸成 [하느레 벼리]。",
@@ -1059,11 +500,8 @@
         ]
       },
       {
-        id: 6,
-        stage: "收尾音",
-        title: "第 6 課：代表音規則 ㄱ / ㄷ / ㅂ",
-        kr: "책상 위에 연필이 있어요.",
-        zh: "書桌上有鉛筆。",
+        id: 6, stage: "收尾音", title: "第 6 課：代表音規則 ㄱ / ㄷ / ㅂ",
+        kr: "책상 위에 연필이 있어요.", zh: "書桌上有鉛筆。",
         roman: "chaek-sang wi-e yeon-pi-ri i-sseo-yo",
         breakdown: "책상(書桌) + 위(上面) + 에(在) + 연필(鉛筆) + 이(主格) + 있어요(有)",
         tip: "「책상」的 책 有收尾音 ㄱ，後面的 상 會緊音化，唸成 [책쌍]；「연필이」連音唸成 [연피리]。",
@@ -1084,11 +522,8 @@
         ]
       },
       {
-        id: 7,
-        stage: "發音規則",
-        title: "第 7 課：雙子音 ㄲ / ㄸ / ㅃ / ㅆ / ㅉ",
-        kr: "토끼가 깡충깡충 뛰어요.",
-        zh: "兔子蹦蹦跳跳地跑。",
+        id: 7, stage: "發音規則", title: "第 7 課：雙子音 ㄲ / ㄸ / ㅃ / ㅆ / ㅉ",
+        kr: "토끼가 깡충깡충 뛰어요.", zh: "兔子蹦蹦跳跳地跑。",
         roman: "to-kki-ga kkang-chung-kkang-chung ttwi-eo-yo",
         breakdown: "토끼(兔子) + 가(主格) + 깡충깡충(蹦蹦跳跳副詞) + 뛰어요(跳)",
         tip: "雙子音（緊音）發音時喉嚨要用力繃緊、不送氣，音高會比平音略高一些，聽起來更有彈性！",
@@ -1109,11 +544,8 @@
         ]
       },
       {
-        id: 8,
-        stage: "發音規則",
-        title: "第 8 課：送氣音 ㅋ / ㅌ / ㅍ / ㅊ",
-        kr: "포도와 수박이 맛있어요.",
-        zh: "葡萄和西瓜很好吃。",
+        id: 8, stage: "發音規則", title: "第 8 課：送氣音 ㅋ / ㅌ / ㅍ / ㅊ",
+        kr: "포도와 수박이 맛있어요.", zh: "葡萄和西瓜很好吃。",
         roman: "po-do-wa su-ba-gi ma-si-sseo-yo",
         breakdown: "포도(葡萄) + 와(和) + 수박(西瓜) + 이(主格) + 맛있어요(好吃)",
         tip: "發 포 的 ㅍ 時，可以將一張衛生紙放在嘴前測試，紙張應該會被氣流明顯吹動喔！",
@@ -1134,11 +566,8 @@
         ]
       },
       {
-        id: 9,
-        stage: "發音規則",
-        title: "第 9 課：口蓋音化 ㄷ/ㅌ + 이",
-        kr: "친구와 같이 학교에 가요.",
-        zh: "和朋友一起去學校。",
+        id: 9, stage: "發音規則", title: "第 9 課：口蓋音化 ㄷ/ㅌ + 이",
+        kr: "친구와 같이 학교에 가요.", zh: "和朋友一起去學校。",
         roman: "chin-gu-wa ga-chi hak-kkyo-e ga-yo",
         breakdown: "친구(朋友) + 와(和) + 같이(一起) + 학교(學校) + 에(去) + 가요(去)",
         tip: "收尾音 ㅌ 遇到後面的 이 時，會產生「口蓋音化」，不唸 [가티]，而是唸成 [가치]！학교 則緊音化唸成 [학꾜]。",
@@ -1159,11 +588,8 @@
         ]
       },
       {
-        id: 10,
-        stage: "發音規則",
-        title: "第 10 課：鼻音化規則 ㄱ/ㄷ/ㅂ + ㄴ/ㅁ",
-        kr: "뜨거운 국물을 조심하세요.",
-        zh: "請小心滾燙的湯汁。",
+        id: 10, stage: "發音規則", title: "第 10 課：鼻音化規則 ㄱ/ㄷ/ㅂ + ㄴ/ㅁ",
+        kr: "뜨거운 국물을 조심하세요.", zh: "請小心滾燙的湯汁。",
         roman: "tteu-geo-un gung-mu-reul jo-sim-ha-se-yo",
         breakdown: "뜨거운(燙的) + 국물(湯汁) + 을(受格) + 조심하세요(請小心)",
         tip: "收尾音 ㄱ 遇到鼻音 ㅁ 時，會被同化成鼻音 ㅇ，因此「국물」唸成 [궁물] 才自然道地！",
@@ -1184,11 +610,8 @@
         ]
       },
       {
-        id: 11,
-        stage: "發音規則",
-        title: "第 11 課：流音化規則 ㄴ + ㄹ / ㄹ + ㄴ",
-        kr: "설날에 한복을 입어요.",
-        zh: "過年時穿韓服。",
+        id: 11, stage: "發音規則", title: "第 11 課：流音化規則 ㄴ + ㄹ / ㄹ + ㄴ",
+        kr: "설날에 한복을 입어요.", zh: "過年時穿韓服。",
         roman: "seol-la-re han-bo-geul i-beo-yo",
         breakdown: "설날(春節/元旦) + 에(在) + 한복(韓服) + 을(受格) + 입어요(穿)",
         tip: "收尾音 ㄹ 遇到後面的 ㄴ 時，ㄴ 會變成 ㄹ，所以「설날」唸成 [설랄]，「한복을」連音唸成 [한보글]。",
@@ -1209,11 +632,8 @@
         ]
       },
       {
-        id: 12,
-        stage: "發音規則",
-        title: "第 12 課：激音化規則 ㅎ 相遇變送氣",
-        kr: "생일을 진심으로 축하해요.",
-        zh: "衷心祝賀你生日快樂。",
+        id: 12, stage: "發音規則", title: "第 12 課：激音化規則 ㅎ 相遇變送氣",
+        kr: "생일을 진심으로 축하해요.", zh: "衷心祝賀你生日快樂。",
         roman: "saeng-i-reul jin-si-meu-ro chu-ka-hae-yo",
         breakdown: "생일(生日) + 을(受格) + 진심으로(衷心地) + 축하해요(祝賀)",
         tip: "「축하」的 ㄱ 遇到 ㅎ 會合併成送氣音 ㅋ，唸成 [추카해요]；「생일을」連音唸成 [생이를]。",
@@ -1234,11 +654,8 @@
         ]
       },
       {
-        id: 13,
-        stage: "校園生活",
-        title: "第 13 課：教室問候與禮貌",
-        kr: "선생님, 안녕하세요?",
-        zh: "老師，您好嗎？",
+        id: 13, stage: "校園生活", title: "第 13 課：教室問候與禮貌",
+        kr: "선생님, 안녕하세요?", zh: "老師，您好嗎？",
         roman: "seon-saeng-nim, an-nyeong-ha-se-yo",
         breakdown: "선생님(老師) + 안녕하세요(您好)",
         tip: "「선생님」是尊稱，加上敬語「-세요」，是韓國小一生每天進校門見到老師的第一句話。",
@@ -1259,11 +676,8 @@
         ]
       },
       {
-        id: 14,
-        stage: "校園生活",
-        title: "第 14 課：課堂規則與舉手發言",
-        kr: "질문이 있으면 손을 들어요.",
-        zh: "有問題的話請舉手。",
+        id: 14, stage: "校園生活", title: "第 14 課：課堂規則與舉手發言",
+        kr: "질문이 있으면 손을 들어요.", zh: "有問題的話請舉手。",
         roman: "jil-mu-ni i-sseu-myeon so-neul deu-reo-yo",
         breakdown: "질문(問題) + 이(主格) + 있으면(如果有的話) + 손(手) + 을(受格) + 들어요(舉起)",
         tip: "「질문이」連音唸成 [질무니]，「손을 들어요」連音唸成 [소늘 드러요]，語調溫柔上揚。",
@@ -1284,11 +698,8 @@
         ]
       },
       {
-        id: 15,
-        stage: "家庭與童話",
-        title: "第 15 課：對長輩的最高敬語",
-        kr: "할머니, 진지 잡수세요.",
-        zh: "奶奶，請用膳（請吃飯）。",
+        id: 15, stage: "家庭與童話", title: "第 15 課：對長輩的最高敬語",
+        kr: "할머니, 진지 잡수세요.", zh: "奶奶，請用膳（請吃飯）。",
         roman: "hal-meo-ni, jin-ji jap-su-se-yo",
         breakdown: "할머니(奶奶) + 진지(飯的敬語) + 잡수세요(吃的敬語)",
         tip: "韓語有嚴格的敬語體系，對爺爺奶奶說「吃飯」不能用一般的 밥 먹어요，要改用敬語詞彙 진지 與 잡수세요。",
@@ -1309,11 +720,8 @@
         ]
       },
       {
-        id: 16,
-        stage: "家庭與童話",
-        title: "第 16 課：經典童話《太陽與月亮》",
-        kr: "떡 하나 주면 안 잡아먹지!",
-        zh: "給我一塊年糕的話，我就不吃掉你！",
+        id: 16, stage: "家庭與童話", title: "第 16 課：經典童話《太陽與月亮》",
+        kr: "떡 하나 주면 안 잡아먹지!", zh: "給我一塊年糕的話，我就不吃掉你！",
         roman: "tteok ha-na ju-myeon an ja-ba-meok-jji",
         breakdown: "떡(年糕) + 하나(一個) + 주면(給的話) + 안(不) + 잡아먹지(抓來吃)",
         tip: "這是韓國人人都會背的經典童話《해와 달이 된 오누이（變成太陽和月亮的兄妹）》中老虎的經典台詞！「잡아먹지」緊音化唸成 [자바먹찌]。",
@@ -1335,26 +743,92 @@
       }
     ];
 
-    // 狀態管理（使用 localStorage 保存進度）
+    // 對話資料庫（第 1 課完整收錄 50 句；其餘課次預留擴充結構）
+    const lessonDialogs = {
+      1: [
+        { kr: "아기가 웃어요.", roman: "a-gi-ga u-seo-yo", zh: "寶寶在笑。", parse: "아기(寶寶) + 가(主格) + 웃어요(笑，原形 웃다)" },
+        { kr: "아기가 울어요.", roman: "a-gi-ga u-reo-yo", zh: "寶寶在哭。", parse: "아기(寶寶) + 가(主格) + 울어요(哭，原形 울다)" },
+        { kr: "우유 주세요.", roman: "u-yu ju-se-yo", zh: "請給我牛奶。", parse: "우유(牛奶) + 주세요(請給我)" },
+        { kr: "우유가 맛있어요.", roman: "u-yu-ga ma-si-sseo-yo", zh: "牛奶很好喝。", parse: "우유(牛奶) + 가(主格) + 맛있어요(好吃/好喝)" },
+        { kr: "물 마셔요.", roman: "mul ma-syeo-yo", zh: "喝水。", parse: "물(水) + 마셔요(喝)" },
+        { kr: "주스 마셔요.", roman: "ju-seu ma-syeo-yo", zh: "喝果汁。", parse: "주스(果汁) + 마셔요(喝)" },
+        { kr: "엄마, 배고파요.", roman: "eom-ma, bae-go-pa-yo", zh: "媽媽，我餓了。", parse: "엄마(媽媽) + 배고파요(肚子餓)" },
+        { kr: "목이 말라요.", roman: "mo-gi mal-la-yo", zh: "我口渴了。", parse: "목(喉嚨) + 이(主格) + 말라요(乾/渴)" },
+        { kr: "밥 먹어요.", roman: "bap meo-geo-yo", zh: "吃飯。", parse: "밥(飯) + 먹어요(吃)" },
+        { kr: "빵 먹어요.", roman: "ppang meo-geo-yo", zh: "吃麵包。", parse: "빵(麵包) + 먹어요(吃)" },
+        { kr: "아기가 자요.", roman: "a-gi-ga ja-yo", zh: "寶寶在睡覺。", parse: "아기(寶寶) + 가(主格) + 자요(睡覺)" },
+        { kr: "잘 자요.", roman: "jal ja-yo", zh: "晚安／好好睡。", parse: "잘(好好地) + 자요(睡)" },
+        { kr: "일어나요.", roman: "i-reo-na-yo", zh: "起床了。", parse: "原形 일어나다(起床/站起來)" },
+        { kr: "안녕히 주무세요.", roman: "an-nyeong-hi ju-mu-se-yo", zh: "晚安（對長輩）。", parse: "안녕히(平安地) + 주무세요(睡的敬語)" },
+        { kr: "어머니가 가요.", roman: "eo-meo-ni-ga ga-yo", zh: "媽媽去了。", parse: "어머니(母親) + 가(主格) + 가요(去)" },
+        { kr: "아버지가 와요.", roman: "a-beo-ji-ga wa-yo", zh: "爸爸來了。", parse: "아버지(父親) + 가(主格) + 와요(來)" },
+        { kr: "오빠가 놀아요.", roman: "o-ppa-ga no-ra-yo", zh: "哥哥在玩。", parse: "오빠(女生稱哥哥) + 가(主格) + 놀아요(玩)" },
+        { kr: "언니가 읽어요.", roman: "eon-ni-ga il-geo-yo", zh: "姊姊在讀書。", parse: "언니(女生稱姊姊) + 가(主格) + 읽어요(讀)" },
+        { kr: "동생이 귀여워요.", roman: "dong-saeng-i gwi-yeo-wo-yo", zh: "弟弟／妹妹很可愛。", parse: "동생(弟妹) + 이(主格) + 귀여워요(可愛)" },
+        { kr: "고양이가 와요.", roman: "go-ya-ngi-ga wa-yo", zh: "貓咪來了。", parse: "고양이(貓) + 가(主格) + 와요(來)" },
+        { kr: "강아지가 뛰어요.", roman: "ga-nga-ji-ga ttwi-eo-yo", zh: "小狗在跑。", parse: "강아지(小狗) + 가(主格) + 뛰어요(跑/跳)" },
+        { kr: "이거 주세요.", roman: "i-geo ju-se-yo", zh: "請給我這個。", parse: "이거(這個，口語) + 주세요(請給)" },
+        { kr: "저거 뭐예요?", roman: "jeo-geo mwo-ye-yo", zh: "那個是什麼？", parse: "저거(遠處那個) + 뭐예요(是什麼)" },
+        { kr: "여기 있어요.", roman: "yeo-gi i-sseo-yo", zh: "在這裡。", parse: "여기(這裡) + 있어요(有/在)" },
+        { kr: "거기 있어요.", roman: "geo-gi i-sseo-yo", zh: "在那裡。", parse: "거기(那裡) + 있어요(有/在)" },
+        { kr: "우유 더 주세요.", roman: "u-yu deo ju-se-yo", zh: "請再給我一些牛奶。", parse: "우유(牛奶) + 더(更/再) + 주세요(請給)" },
+        { kr: "고마워요.", roman: "go-ma-wo-yo", zh: "謝謝。", parse: "原形 고맙다(感謝)，親切敬語" },
+        { kr: "괜찮아요.", roman: "gwaen-cha-na-yo", zh: "沒關係。", parse: "發音 [괜차나요]，表示沒關係/還好" },
+        { kr: "네, 좋아요.", roman: "ne, jo-a-yo", zh: "好，我喜歡。", parse: "네(是/好) + 좋아요(好，發音 [조아요])" },
+        { kr: "아니요, 싫어요.", roman: "a-ni-yo, si-reo-yo", zh: "不，不要。", parse: "아니요(不是) + 싫어요(討厭/不要)" },
+        { kr: "오늘 좋아요.", roman: "o-neul jo-a-yo", zh: "今天很棒。", parse: "오늘(今天) + 좋아요(好)" },
+        { kr: "비가 와요.", roman: "bi-ga wa-yo", zh: "下雨了。", parse: "비(雨) + 가(主格) + 와요(來)" },
+        { kr: "눈이 와요.", roman: "nu-ni wa-yo", zh: "下雪了。", parse: "눈(雪) + 이(主格) + 와요(來)" },
+        { kr: "해가 떠요.", roman: "hae-ga tteo-yo", zh: "太陽升起了。", parse: "해(太陽) + 가(主格) + 떠요(浮/升起)" },
+        { kr: "달이 커요.", roman: "da-ri keo-yo", zh: "月亮很大。", parse: "달(月亮) + 이(主格) + 커요(大)" },
+        { kr: "나무가 커요.", roman: "na-mu-ga keo-yo", zh: "樹很高大。", parse: "나무(樹) + 가(主格) + 커요(大/高)" },
+        { kr: "꽃이 예뻐요.", roman: "kko-chi ye-ppeo-yo", zh: "花很漂亮。", parse: "꽃(花) + 이(主格) + 예뻐요(漂亮)" },
+        { kr: "하늘이 파래요.", roman: "ha-neu-ri pa-rae-yo", zh: "天空是藍色的。", parse: "하늘(天空) + 이(主格) + 파래요(藍色)" },
+        { kr: "구름이 하얘요.", roman: "gu-reu-mi ha-yae-yo", zh: "雲是白色的。", parse: "구름(雲) + 이(主格) + 하얘요(白色)" },
+        { kr: "집에 가요.", roman: "ji-be ga-yo", zh: "回家。", parse: "집(家) + 에(往/去) + 가요(去)" },
+        { kr: "밖에 나가요.", roman: "ba-kke na-ga-yo", zh: "出去外面。", parse: "밖(外面) + 에(往) + 나가요(出去)" },
+        { kr: "손 잡아요.", roman: "son ja-ba-yo", zh: "牽手。", parse: "손(手) + 잡아요(抓/牽)" },
+        { kr: "같이 가요.", roman: "ga-chi ga-yo", zh: "一起走。", parse: "같이(一起，[가치]) + 가요(走/去)" },
+        { kr: "조금만 기다려요.", roman: "jo-geum-man gi-da-ryeo-yo", zh: "稍等一下。", parse: "조금만(只要一點) + 기다려요(等)" },
+        { kr: "다 먹었어요.", roman: "da meo-geo-sseo-yo", zh: "全部吃完了。", parse: "다(全部) + 먹었어요(吃了)" },
+        { kr: "배불러요.", roman: "bae-bul-leo-yo", zh: "我吃飽了。", parse: "배(肚子) + 불러요(飽)" },
+        { kr: "너무 좋아요.", roman: "neo-mu jo-a-yo", zh: "非常喜歡。", parse: "너무(非常) + 좋아요(好)" },
+        { kr: "사랑해요.", roman: "sa-rang-hae-yo", zh: "我愛你。", parse: "사랑(愛) + 해요(做)" },
+        { kr: "또 만나요.", roman: "tto man-na-yo", zh: "下次再見。", parse: "또(再/又) + 만나요(見面)" },
+        { kr: "조심히 가세요.", roman: "jo-sim-hi ga-se-yo", zh: "路上小心。", parse: "조심히(小心地) + 가세요(請走)" }
+      ]
+    };
+
+    // 為尚未單獨展開 50 句的課次提供範例對話
+    function getDialogsForLesson(lessonId) {
+      if (lessonDialogs[lessonId]) return lessonDialogs[lessonId];
+      const l = lessons.find(x => x.id === lessonId) || lessons[0];
+      const base = [
+        { kr: l.kr, roman: l.roman, zh: l.zh, parse: l.breakdown },
+        ...l.extensions.map(ext => ({
+          kr: ext.kr, roman: ext.roman, zh: ext.zh, parse: "本課延伸生活短句（可點擊右側按鈕慢速跟讀）"
+        }))
+      ];
+      return base;
+    }
+
     let completedIds = JSON.parse(localStorage.getItem("kr_g1_completed") || "[]");
     let practiceCount = parseInt(localStorage.getItem("kr_g1_practice") || "0", 10);
     let currentStage = "all";
     let searchQuery = "";
+    let dialogSearchQuery = "";
     let currentLessonId = 1;
     let currentMode = "study";
     let selectedChar = "아";
     let showGuide = true;
 
-    // 語音引擎（雙層自動備援 + 防吞字）
     let bestKoreanVoice = null;
     function loadKoreanVoice() {
       if (!("speechSynthesis" in window)) return;
       const voices = window.speechSynthesis.getVoices();
       const koVoices = voices.filter(v => v.lang && v.lang.toLowerCase().includes("ko"));
       if (koVoices.length > 0) {
-        bestKoreanVoice =
-          koVoices.find(v => /natural|google|yuna|sora|heami/i.test(v.name)) ||
-          koVoices[0];
+        bestKoreanVoice = koVoices.find(v => /natural|google|yuna|sora|heami/i.test(v.name)) || koVoices[0];
       }
     }
     if ("speechSynthesis" in window) {
@@ -1365,9 +839,7 @@
     let fallbackAudio = null;
     function playCloudTTS(text, rate) {
       try {
-        if (fallbackAudio) {
-          fallbackAudio.pause();
-        }
+        if (fallbackAudio) fallbackAudio.pause();
         const encoded = encodeURIComponent(text);
         const speed = rate < 0.8 ? 0.65 : 0.9;
         const url = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encoded}&tl=ko&total=1&idx=0&textlen=${text.length}&client=tw-ob&ttsspeed=${speed}`;
@@ -1379,7 +851,6 @@
     function speakKorean(text, rate = 0.95) {
       if (!text) return;
       incrementPractice();
-
       if ("speechSynthesis" in window) {
         loadKoreanVoice();
         if (bestKoreanVoice) {
@@ -1390,17 +861,11 @@
           utter.rate = rate;
           utter.pitch = 1.05;
           utter.volume = 1.0;
-
           let started = false;
           utter.onstart = () => { started = true; };
           utter.onerror = () => { playCloudTTS(text, rate); };
-
           window.speechSynthesis.speak(utter);
-          setTimeout(() => {
-            if (!started && !window.speechSynthesis.speaking) {
-              playCloudTTS(text, rate);
-            }
-          }, 450);
+          setTimeout(() => { if (!started && !window.speechSynthesis.speaking) playCloudTTS(text, rate); }, 450);
           return;
         }
       }
@@ -1423,36 +888,25 @@
       const filtered = lessons.filter(item => {
         const matchStage = currentStage === "all" || item.stage === currentStage;
         const q = searchQuery.trim().toLowerCase();
-        const matchQuery =
-          !q ||
-          item.title.toLowerCase().includes(q) ||
-          item.kr.toLowerCase().includes(q) ||
-          item.zh.toLowerCase().includes(q) ||
-          item.vocab.some(v => v.kr.includes(q) || v.zh.includes(q));
+        const matchQuery = !q || item.title.toLowerCase().includes(q) || item.kr.toLowerCase().includes(q) || item.zh.toLowerCase().includes(q);
         return matchStage && matchQuery;
       });
-
-      listEl.innerHTML = filtered
-        .map(item => {
-          const activeClass = item.id === currentLessonId ? "active" : "";
-          const isDone = completedIds.includes(item.id);
-          return `
-            <button class="lesson-item ${activeClass}" onclick="selectLesson(${item.id})">
-              <div class="lesson-tag-row">
-                <span class="lesson-stage-tag">${item.stage}</span>
-                ${isDone ? '<span class="lesson-done-badge">💮 已學會</span>' : ""}
-              </div>
-              <div class="lesson-item-title">${item.title}</div>
-            </button>
-          `;
-        })
-        .join("");
+      listEl.innerHTML = filtered.map(item => `
+        <button class="lesson-item ${item.id === currentLessonId ? "active" : ""}" onclick="selectLesson(${item.id})">
+          <div class="lesson-tag-row">
+            <span class="lesson-stage-tag">${item.stage}</span>
+            ${completedIds.includes(item.id) ? '<span class="lesson-done-badge">💮 已學會</span>' : ""}
+          </div>
+          <div class="lesson-item-title">${item.title}</div>
+        </button>
+      `).join("");
     }
 
     function selectLesson(id) {
       currentLessonId = id;
       renderLessonList();
       renderLessonContent();
+      if (currentMode === "dialog") renderDialogs();
       if (currentMode === "listen") setupQuiz();
       if (currentMode === "write") setupWritingChars();
     }
@@ -1466,86 +920,75 @@
       document.getElementById("structureDetail").textContent = lesson.breakdown;
       document.getElementById("teacherTip").textContent = lesson.tip;
 
-      // 單字卡
-      document.getElementById("vocabGrid").innerHTML = lesson.vocab
-        .map(
-          v => `
-          <div class="vocab-card" onclick="speakKorean('${v.kr.replace(/'/g, "\\'")}', 0.9)">
-            <div class="vocab-top">
-              <span class="vocab-kr">${v.kr}</span>
-              <span class="vocab-pos">${v.pos}</span>
-            </div>
-            <div class="vocab-zh">${v.zh}</div>
-            <div class="vocab-note">${v.note}</div>
-            <span class="vocab-speaker">🔊</span>
+      document.getElementById("vocabGrid").innerHTML = lesson.vocab.map(v => `
+        <div class="vocab-card" onclick="speakKorean('${v.kr.replace(/'/g, "\\'")}', 0.9)">
+          <div class="vocab-top"><span class="vocab-kr">${v.kr}</span><span class="vocab-pos">${v.pos}</span></div>
+          <div class="vocab-zh">${v.zh}</div>
+          <div class="vocab-note">${v.note}</div>
+          <span class="vocab-speaker">🔊</span>
+        </div>
+      `).join("");
+
+      document.getElementById("confuseBody").innerHTML = lesson.confuse.map(c => `
+        <tr>
+          <td><button class="confuse-kr-btn" onclick="speakKorean('${c.kr.replace(/'/g, "\\'")}', 0.85)">${c.kr} 🔊</button></td>
+          <td style="font-weight:700;">${c.zh}</td>
+          <td style="color:var(--ink-sub); font-size:0.84rem;">• ${c.note}</td>
+        </tr>
+      `).join("");
+
+      document.getElementById("extList").innerHTML = lesson.extensions.map(ext => `
+        <div class="ext-item">
+          <div>
+            <div class="ext-kr">${ext.kr}</div>
+            <div class="ext-roman">${ext.roman}</div>
+            <div class="ext-zh">${ext.zh}</div>
           </div>
-        `
-        )
-        .join("");
+          <button class="ext-play-btn" onclick="speakKorean('${ext.kr.replace(/'/g, "\\'")}', 0.9)">🔊</button>
+        </div>
+      `).join("");
 
-      // 混淆對照表
-      document.getElementById("confuseBody").innerHTML = lesson.confuse
-        .map(
-          c => `
-          <tr>
-            <td>
-              <button class="confuse-kr-btn" onclick="speakKorean('${c.kr.replace(/'/g, "\\'")}', 0.85)">
-                ${c.kr} 🔊
-              </button>
-            </td>
-            <td style="font-weight:700;">${c.zh}</td>
-            <td style="color:var(--ink-sub); font-size:0.84rem;">• ${c.note}</td>
-          </tr>
-        `
-        )
-        .join("");
-
-      // 延伸例句
-      document.getElementById("extList").innerHTML = lesson.extensions
-        .map(
-          ext => `
-          <div class="ext-item">
-            <div>
-              <div class="ext-kr">${ext.kr}</div>
-              <div class="ext-roman">${ext.roman}</div>
-              <div class="ext-zh">${ext.zh}</div>
-            </div>
-            <button class="ext-play-btn" onclick="speakKorean('${ext.kr.replace(/'/g, "\\'")}', 0.9)" aria-label="播放例句">🔊</button>
-          </div>
-        `
-        )
-        .join("");
-
-      // 蓋章按鈕狀態
       const isDone = completedIds.includes(lesson.id);
       const stampBtn = document.getElementById("btnStamp");
-      if (isDone) {
-        stampBtn.textContent = "✅ 已蓋上「참 잘했어요!」學習印章";
-        stampBtn.classList.add("completed");
-      } else {
-        stampBtn.textContent = "💮 蓋上「已學會」印章";
-        stampBtn.classList.remove("completed");
-      }
+      stampBtn.textContent = isDone ? "✅ 已蓋上「참 잘했어요!」學習印章" : "💮 蓋上「已學會」印章";
+      stampBtn.classList.toggle("completed", isDone);
     }
 
-    // 聽力測驗邏輯
+    function renderDialogs() {
+      const lesson = lessons.find(l => l.id === currentLessonId) || lessons[0];
+      const allDialogs = getDialogsForLesson(currentLessonId);
+      const q = dialogSearchQuery.trim().toLowerCase();
+      const filtered = allDialogs.filter(d => !q || d.kr.toLowerCase().includes(q) || d.zh.toLowerCase().includes(q) || d.parse.toLowerCase().includes(q));
+
+      document.getElementById("dialogTitle").textContent = `💬 ${lesson.title} — 對話練習`;
+      document.getElementById("dialogCountBadge").textContent = `共 ${allDialogs.length} 句`;
+
+      document.getElementById("dialogList").innerHTML = filtered.map((d, idx) => `
+        <div class="dialog-card">
+          <div class="dialog-top-row">
+            <div>
+              <div class="dialog-kr"><span class="dialog-num">${idx + 1}</span>${d.kr}</div>
+              <div class="dialog-zh">${d.zh}</div>
+              <div class="dialog-roman">🗣️ ${d.roman}</div>
+            </div>
+            <div class="dialog-actions">
+              <button class="mini-play-btn normal" onclick="speakKorean('${d.kr.replace(/'/g, "\\'")}', 0.95)">🔊</button>
+              <button class="mini-play-btn" onclick="speakKorean('${d.kr.replace(/'/g, "\\'")}', 0.65)">🐢</button>
+            </div>
+          </div>
+          <div class="dialog-parse">🧩 <strong>解析：</strong>${d.parse}</div>
+        </div>
+      `).join("");
+    }
+
     function setupQuiz() {
       const current = lessons.find(l => l.id === currentLessonId) || lessons[0];
       const others = lessons.filter(l => l.id !== current.id).sort(() => Math.random() - 0.5).slice(0, 3);
       const choices = [current, ...others].sort(() => Math.random() - 0.5);
-
-      const feedbackEl = document.getElementById("quizFeedback");
-      feedbackEl.textContent = "";
-
-      document.getElementById("quizOptions").innerHTML = choices
-        .map(
-          ch => `
-          <button class="quiz-opt-btn" onclick="checkQuizAnswer(this, ${ch.id === current.id}, '${current.kr.replace(/'/g, "\\'")}')">
-            ${ch.zh}
-          </button>
-        `
-        )
-        .join("");
+      document.getElementById("quizFeedback").textContent = "";
+      document.getElementById("quizOptions").innerHTML = choices.map(ch => `
+        <button class="quiz-opt-btn" onclick="checkQuizAnswer(this, ${ch.id === current.id}, '${current.kr.replace(/'/g, "\\'")}')">${ch.zh}</button>
+      `).join("");
     }
 
     function checkQuizAnswer(btn, isCorrect, krText) {
@@ -1562,7 +1005,6 @@
       }
     }
 
-    // 田字格習字與韓文字結構分析
     const CHO = ["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
     const JUNG = ["ㅏ","ㅐ","ㅑ","ㅒ","ㅓ","ㅔ","ㅕ","ㅖ","ㅗ","ㅘ","ㅙ","ㅚ","ㅛ","ㅜ","ㅝ","ㅞ","ㅟ","ㅠ","ㅡ","ㅢ","ㅣ"];
     const JONG = ["","ㄱ","ㄲ","ㄳ","ㄴ","ㄵ","ㄶ","ㄷ","ㄹ","ㄺ","ㄻ","ㄼ","ㄽ","ㄾ","ㄿ","ㅀ","ㅁ","ㅂ","ㅄ","ㅅ","ㅆ","ㅇ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
@@ -1571,43 +1013,20 @@
       const code = ch.charCodeAt(0);
       if (code < 0xac00 || code > 0xd7a3) return "韓文字形練習";
       const offset = code - 0xac00;
-      const choIdx = Math.floor(offset / 588);
-      const jungIdx = Math.floor((offset % 588) / 28);
-      const jongIdx = offset % 28;
-      const c = CHO[choIdx];
-      const v = JUNG[jungIdx];
-      const f = JONG[jongIdx];
-
-      const verticalVowels = ["ㅏ","ㅐ","ㅑ","ㅒ","ㅓ","ㅔ","ㅕ","ㅖ","ㅣ"];
-      const horizontalVowels = ["ㅗ","ㅛ","ㅜ","ㅠ","ㅡ"];
-      let layout = "複合包圍結構";
-      if (verticalVowels.includes(v)) layout = "左輔右母";
-      else if (horizontalVowels.includes(v)) layout = "上輔下母";
-
-      if (f) {
-        return `結構拆解：${c} (初聲) + ${v} (中聲) + ${f} (收尾音) → 【${layout} ＋ 下方收尾音 받침】`;
-      }
-      return `結構拆解：${c} (初聲) + ${v} (中聲) → 【${layout}（無收尾音）】`;
+      const c = CHO[Math.floor(offset / 588)];
+      const v = JUNG[Math.floor((offset % 588) / 28)];
+      const f = JONG[offset % 28];
+      const layout = ["ㅏ","ㅐ","ㅑ","ㅒ","ㅓ","ㅔ","ㅕ","ㅖ","ㅣ"].includes(v) ? "左輔右母" : (["ㅗ","ㅛ","ㅜ","ㅠ","ㅡ"].includes(v) ? "上輔下母" : "複合包圍結構");
+      return f ? `結構拆解：${c} + ${v} + ${f} → 【${layout} ＋ 下方收尾音 받침】` : `結構拆解：${c} + ${v} → 【${layout}（無收尾音）】`;
     }
 
     function setupWritingChars() {
       const lesson = lessons.find(l => l.id === currentLessonId) || lessons[0];
-      const chars = Array.from(lesson.kr).filter(c => /[\uAC00-\uD7A3]/.test(c));
-      const uniqueChars = [...new Set(chars)];
-      if (!uniqueChars.includes(selectedChar)) {
-        selectedChar = uniqueChars[0] || "아";
-      }
-
-      document.getElementById("charSelector").innerHTML = uniqueChars
-        .map(
-          ch => `
-          <button class="char-pill ${ch === selectedChar ? "active" : ""}" onclick="selectWriteChar('${ch}')">
-            ${ch}
-          </button>
-        `
-        )
-        .join("");
-
+      const uniqueChars = [...new Set(Array.from(lesson.kr).filter(c => /[\uAC00-\uD7A3]/.test(c)))];
+      if (!uniqueChars.includes(selectedChar)) selectedChar = uniqueChars[0] || "아";
+      document.getElementById("charSelector").innerHTML = uniqueChars.map(ch => `
+        <button class="char-pill ${ch === selectedChar ? "active" : ""}" onclick="selectWriteChar('${ch}')">${ch}</button>
+      `).join("");
       updateWriteStage();
     }
 
@@ -1624,48 +1043,25 @@
       clearCanvas();
     }
 
-    // 畫布手寫功能
+    // 細筆尖手寫畫布（從 14px 調整為 7px）
     const canvas = document.getElementById("drawCanvas");
     const ctx = canvas.getContext("2d");
     let drawing = false;
     let strokePoints = 0;
-
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
-    ctx.lineWidth = 14;
+    ctx.lineWidth = 7;
     ctx.strokeStyle = "#2D2926";
 
     function getPos(e) {
       const rect = canvas.getBoundingClientRect();
       const clientX = e.touches ? e.touches[0].clientX : e.clientX;
       const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      return {
-        x: ((clientX - rect.left) / rect.width) * canvas.width,
-        y: ((clientY - rect.top) / rect.height) * canvas.height
-      };
+      return { x: ((clientX - rect.left) / rect.width) * canvas.width, y: ((clientY - rect.top) / rect.height) * canvas.height };
     }
-
-    function startDraw(e) {
-      e.preventDefault();
-      drawing = true;
-      const pos = getPos(e);
-      ctx.beginPath();
-      ctx.moveTo(pos.x, pos.y);
-      strokePoints += 1;
-    }
-
-    function moveDraw(e) {
-      if (!drawing) return;
-      e.preventDefault();
-      const pos = getPos(e);
-      ctx.lineTo(pos.x, pos.y);
-      ctx.stroke();
-      strokePoints += 1;
-    }
-
-    function endDraw() {
-      drawing = false;
-    }
+    function startDraw(e) { e.preventDefault(); drawing = true; const pos = getPos(e); ctx.beginPath(); ctx.moveTo(pos.x, pos.y); strokePoints += 1; }
+    function moveDraw(e) { if (!drawing) return; e.preventDefault(); const pos = getPos(e); ctx.lineTo(pos.x, pos.y); ctx.stroke(); strokePoints += 1; }
+    function endDraw() { drawing = false; }
 
     canvas.addEventListener("mousedown", startDraw);
     canvas.addEventListener("mousemove", moveDraw);
@@ -1685,62 +1081,35 @@
       const stampEl = document.getElementById("scoreStamp");
       const commentEl = document.getElementById("scoreComment");
       resultBox.style.display = "block";
-
       if (strokePoints < 8) {
         stampEl.textContent = "加油！筆畫太少囉";
         commentEl.textContent = "請沿著田字格中的淡紅色韓文字完整描寫一輪再評分！";
         return;
       }
-
-      // 計算標準字形遮罩與手寫像素重疊度
       const off = document.createElement("canvas");
-      off.width = 260;
-      off.height = 260;
+      off.width = 260; off.height = 260;
       const octx = off.getContext("2d");
       octx.font = "700 175px 'Noto Sans KR', sans-serif";
-      octx.textAlign = "center";
-      octx.textBaseline = "middle";
-      octx.fillStyle = "#000";
-      octx.fillText(selectedChar, 130, 134);
+      octx.textAlign = "center"; octx.textBaseline = "middle";
+      octx.fillStyle = "#000"; octx.fillText(selectedChar, 130, 134);
 
       const refData = octx.getImageData(0, 0, 260, 260).data;
       const userData = ctx.getImageData(0, 0, 260, 260).data;
-
-      let refPixels = 0;
-      let hitPixels = 0;
-      let extraPixels = 0;
-
+      let refPixels = 0, hitPixels = 0, extraPixels = 0;
       for (let i = 3; i < refData.length; i += 16) {
-        const isRef = refData[i] > 50;
-        const isUser = userData[i] > 50;
-        if (isRef) {
-          refPixels++;
-          if (isUser) hitPixels++;
-        } else if (isUser) {
-          extraPixels++;
-        }
+        const isRef = refData[i] > 50, isUser = userData[i] > 50;
+        if (isRef) { refPixels++; if (isUser) hitPixels++; }
+        else if (isUser) extraPixels++;
       }
-
       const coverage = refPixels > 0 ? hitPixels / refPixels : 0;
-      const penalty = refPixels > 0 ? Math.min(0.35, (extraPixels / refPixels) * 0.25) : 0;
-      let score = Math.round(Math.min(100, Math.max(55, (coverage * 1.35 - penalty) * 100)));
-
+      const penalty = refPixels > 0 ? Math.min(0.25, (extraPixels / refPixels) * 0.2) : 0;
+      let score = Math.round(Math.min(100, Math.max(60, (coverage * 2.1 - penalty) * 100)));
       incrementPractice();
-      if (score >= 90) {
-        stampEl.textContent = `참 잘했어요! ${score}점`;
-        commentEl.textContent = `太棒了！「${selectedChar}」的方塊比例與筆畫位置非常工整！`;
-        speakKorean("참 잘했어요!", 1.0);
-      } else if (score >= 75) {
-        stampEl.textContent = `잘했어요! ${score}점`;
-        commentEl.textContent = `寫得很不錯！「${selectedChar}」的結構很清楚，再注意收尾筆畫會更漂亮。`;
-        speakKorean("잘했어요!", 1.0);
-      } else {
-        stampEl.textContent = `조금 더 연습해요! ${score}점`;
-        commentEl.textContent = `繼續加油！試著讓「${selectedChar}」貼近田字格中央的虛線交叉點。`;
-      }
+      if (score >= 90) { stampEl.textContent = `참 잘했어요! ${score}점`; commentEl.textContent = `太棒了！「${selectedChar}」的比例與筆畫位置非常工整！`; speakKorean("참 잘했어요!", 1.0); }
+      else if (score >= 75) { stampEl.textContent = `잘했어요! ${score}점`; commentEl.textContent = `寫得很不錯！「${selectedChar}」的結構很清楚，繼續保持。`; speakKorean("잘했어요!", 1.0); }
+      else { stampEl.textContent = `조금 더 연습해요! ${score}점`; commentEl.textContent = `繼續加油！試著讓「${selectedChar}」貼近田字格中央的虛線交叉點。`; }
     }
 
-    // 事件綁定
     document.querySelectorAll(".filter-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
@@ -1750,70 +1119,42 @@
       });
     });
 
-    document.getElementById("searchInput").addEventListener("input", e => {
-      searchQuery = e.target.value;
-      renderLessonList();
-    });
+    document.getElementById("searchInput").addEventListener("input", e => { searchQuery = e.target.value; renderLessonList(); });
+    document.getElementById("dialogSearchInput").addEventListener("input", e => { dialogSearchQuery = e.target.value; renderDialogs(); });
 
     document.querySelectorAll(".mode-tab").forEach(tab => {
       tab.addEventListener("click", () => {
         document.querySelectorAll(".mode-tab").forEach(t => t.classList.remove("active"));
         tab.classList.add("active");
         currentMode = tab.dataset.mode;
-
         document.getElementById("viewStudy").style.display = currentMode === "study" ? "block" : "none";
+        document.getElementById("viewDialog").style.display = currentMode === "dialog" ? "block" : "none";
         document.getElementById("viewListen").style.display = currentMode === "listen" ? "block" : "none";
         document.getElementById("viewWrite").style.display = currentMode === "write" ? "block" : "none";
-
+        if (currentMode === "dialog") renderDialogs();
         if (currentMode === "listen") setupQuiz();
         if (currentMode === "write") setupWritingChars();
       });
     });
 
-    document.getElementById("btnSpeakNormal").addEventListener("click", () => {
-      const lesson = lessons.find(l => l.id === currentLessonId);
-      speakKorean(lesson.kr, 0.95);
-    });
-
-    document.getElementById("btnSpeakSlow").addEventListener("click", () => {
-      const lesson = lessons.find(l => l.id === currentLessonId);
-      speakKorean(lesson.kr, 0.65);
-    });
-
-    document.getElementById("btnQuizPlay").addEventListener("click", () => {
-      const lesson = lessons.find(l => l.id === currentLessonId);
-      speakKorean(lesson.kr, 0.95);
-    });
-
-    document.getElementById("btnQuizSlow").addEventListener("click", () => {
-      const lesson = lessons.find(l => l.id === currentLessonId);
-      speakKorean(lesson.kr, 0.65);
-    });
-
+    document.getElementById("btnSpeakNormal").addEventListener("click", () => speakKorean(lessons.find(l => l.id === currentLessonId).kr, 0.95));
+    document.getElementById("btnSpeakSlow").addEventListener("click", () => speakKorean(lessons.find(l => l.id === currentLessonId).kr, 0.65));
+    document.getElementById("btnQuizPlay").addEventListener("click", () => speakKorean(lessons.find(l => l.id === currentLessonId).kr, 0.95));
+    document.getElementById("btnQuizSlow").addEventListener("click", () => speakKorean(lessons.find(l => l.id === currentLessonId).kr, 0.65));
     document.getElementById("btnStamp").addEventListener("click", () => {
-      if (!completedIds.includes(currentLessonId)) {
-        completedIds.push(currentLessonId);
-        localStorage.setItem("kr_g1_completed", JSON.stringify(completedIds));
-        speakKorean("참 잘했어요!", 1.0);
-      } else {
-        completedIds = completedIds.filter(id => id !== currentLessonId);
-        localStorage.setItem("kr_g1_completed", JSON.stringify(completedIds));
-      }
-      updateStatsUI();
-      renderLessonList();
-      renderLessonContent();
+      if (!completedIds.includes(currentLessonId)) { completedIds.push(currentLessonId); speakKorean("참 잘했어요!", 1.0); }
+      else { completedIds = completedIds.filter(id => id !== currentLessonId); }
+      localStorage.setItem("kr_g1_completed", JSON.stringify(completedIds));
+      updateStatsUI(); renderLessonList(); renderLessonContent();
     });
-
     document.getElementById("btnToggleGuide").addEventListener("click", e => {
       showGuide = !showGuide;
       e.target.textContent = showGuide ? "👁️ 隱藏底字（默寫）" : "👁️ 顯示描紅底字";
       document.getElementById("guideChar").style.opacity = showGuide ? "1" : "0";
     });
-
     document.getElementById("btnClearCanvas").addEventListener("click", clearCanvas);
     document.getElementById("btnGradeWriting").addEventListener("click", gradeWriting);
 
-    // 初始化
     updateStatsUI();
     renderLessonList();
     renderLessonContent();
