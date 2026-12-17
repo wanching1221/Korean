@@ -743,7 +743,7 @@
       }
     ];
 
-    // 對話資料庫（第 1～8 課完整各 50 句，共 400 句）
+    // 對話資料庫（第 1～9 課完整各 50 句，共 450 句）
     const lessonDialogs = {
       1: [
         { kr: "아기가 웃어요.", roman: "a-gi-ga u-seo-yo", zh: "寶寶在笑。", parse: "아기(寶寶) + 가(主格) + 웃어요(笑，原形 웃다)" },
@@ -1160,6 +1160,58 @@
         { kr: "펭귄이 귀여워요.", roman: "peng-gwi-ni gwi-yeo-wo-yo", zh: "企鵝很可愛。", parse: "펭귄(企鵝，送氣音 ㅍ) + 이(主格) + 귀여워요(可愛)" },
         { kr: "체조를 해요.", roman: "che-jo-reul hae-yo", zh: "做體操。", parse: "체조(體操，送氣音 ㅊ) + 를(受格) + 해요(做)" },
         { kr: "거센소리를 잘해요!", roman: "geo-sen-so-ri-reul ja-rae-yo", zh: "送氣音唸得真好！", parse: "거센소리(送氣音) + 를(受格) + 잘해요(做得好，[자래요])" }
+      ],
+      9: [
+        { kr: "같이 가요.", roman: "ga-chi ga-yo", zh: "一起去。", parse: "같이(一起，ㅌ+이→口蓋音化 [가치]) + 가요(去)" },
+        { kr: "같이 놀아요.", roman: "ga-chi no-ra-yo", zh: "一起玩。", parse: "같이([가치]) + 놀아요(玩，連音 [노라요])" },
+        { kr: "같이 밥을 먹어요.", roman: "ga-chi ba-beul meo-geo-yo", zh: "一起吃飯。", parse: "같이([가치]) + 밥(飯) + 먹어요(吃)" },
+        { kr: "같이 공부해요.", roman: "ga-chi gong-bu-hae-yo", zh: "一起讀書。", parse: "같이([가치]) + 공부해요(學習)" },
+        { kr: "같이 집으로 가요.", roman: "ga-chi ji-beu-ro ga-yo", zh: "一起回家。", parse: "같이([가치]) + 집으로([지브로]) + 가요(去)" },
+        { kr: "친구와 같이 가요.", roman: "chin-gu-wa ga-chi ga-yo", zh: "和朋友一起去。", parse: "친구(朋友) + 와(和) + 같이([가치]) + 가요(去)" },
+        { kr: "가족과 같이 먹어요.", roman: "ga-jok-kwa ga-chi meo-geo-yo", zh: "和家人一起吃。", parse: "가족(家人) + 과(和，[가족꽈]) + 같이([가치])" },
+        { kr: "학교에 가요.", roman: "hak-kkyo-e ga-yo", zh: "去學校。", parse: "학교(學校，緊音化 [학꾜]) + 에(往) + 가요(去)" },
+        { kr: "학교가 즐거워요.", roman: "hak-kkyo-ga jeul-geo-wo-yo", zh: "學校很開心。", parse: "학교([학꾜]) + 가(主格) + 즐거워요(愉快)" },
+        { kr: "학교에서 배워요.", roman: "hak-kkyo-e-seo bae-wo-yo", zh: "在學校學習。", parse: "학교([학꾜]) + 에서(在) + 배워요(學)" },
+        { kr: "해돋이를 봐요.", roman: "hae-do-ji-reul bwa-yo", zh: "看日出。", parse: "해돋이(日出，ㄷ+이→口蓋音化 [해도지]) + 봐요(看)" },
+        { kr: "굳이 갈 필요 없어요.", roman: "gu-ji gal pi-ryo eop-sseo-yo", zh: "沒必要特地去。", parse: "굳이(特地，ㄷ+이→[구지]) + 갈 필요 없어요(沒必要去)" },
+        { kr: "미닫이문을 열어요.", roman: "mi-da-ji-mu-neul yeo-reo-yo", zh: "開拉門。", parse: "미닫이(拉門，ㄷ+이→[미다지]) + 문(門) + 열어요(開)" },
+        { kr: "여닫이문을 닫아요.", roman: "yeo-da-ji-mu-neul da-da-yo", zh: "關開合門。", parse: "여닫이(開合門，ㄷ+이→[여다지]) + 문(門) + 닫아요(關)" },
+        { kr: "땀이 났어요.", roman: "tta-mi na-sseo-yo", zh: "流汗了。", parse: "땀(汗) + 이(主格，連音 [따미]) + 났어요(冒出來了)" },
+        { kr: "붙임딱지를 붙여요.", roman: "bu-chim-ttak-jji-reul bu-chyeo-yo", zh: "貼貼紙。", parse: "붙임(ㅌ+이→[부침]) + 붙여요(黏貼，[부쳐요])" },
+        { kr: "스티커를 붙여요.", roman: "seu-ti-keo-reul bu-chyeo-yo", zh: "貼貼紙（外來語）。", parse: "스티커(貼紙) + 를(受格) + 붙여요(口蓋音化 [부쳐요])" },
+        { kr: "우표를 붙여요.", roman: "u-pyo-reul bu-chyeo-yo", zh: "貼郵票。", parse: "우표(郵票) + 를(受格) + 붙여요([부쳐요])" },
+        { kr: "반창고를 붙여요.", roman: "ban-chang-go-reul bu-chyeo-yo", zh: "貼OK繃。", parse: "반창고(OK繃) + 를(受格) + 붙여요([부쳐요])" },
+        { kr: "끝이 안 보여요.", roman: "kkeu-chi an bo-yeo-yo", zh: "看不到盡頭。", parse: "끝(盡頭) + 이(ㅌ+이→[끄치]) + 안 보여요(看不到)" },
+        { kr: "수업이 끝났어요.", roman: "su-eo-bi kkeun-na-sseo-yo", zh: "下課了。", parse: "수업(課) + 이([수어비]) + 끝났어요([끈나써요])" },
+        { kr: "밭이 넓어요.", roman: "ba-chi neol-beo-yo", zh: "田地很寬廣。", parse: "밭(田) + 이(ㅌ+이→[바치]) + 넓어요([널버요])" },
+        { kr: "팥이 달아요.", roman: "pa-chi da-ra-yo", zh: "紅豆很甜。", parse: "팥(紅豆) + 이(ㅌ+이→[파치]) + 달아요(甜)" },
+        { kr: "팥빙수를 먹어요.", roman: "pat-pping-su-reul meo-geo-yo", zh: "吃紅豆刨冰。", parse: "팥빙수(紅豆冰，[팓삥수]) + 를(受格) + 먹어요(吃)" },
+        { kr: "밑이 젖었어요.", roman: "mi-chi jeo-jeo-sseo-yo", zh: "底下濕掉了。", parse: "밑(底部) + 이(ㅌ+이→[미치]) + 젖었어요(濕了)" },
+        { kr: "낱말을 읽어요.", roman: "nan-ma-reul il-geo-yo", zh: "唸單字。", parse: "낱말(單字，鼻音化 [난말]) + 을(受格) + 읽어요([일거요])" },
+        { kr: "같이 노래 불러요.", roman: "ga-chi no-rae bul-leo-yo", zh: "一起唱歌。", parse: "같이([가치]) + 노래(歌) + 불러요(唱)" },
+        { kr: "같이 사진을 찍어요.", roman: "ga-chi sa-ji-neul jji-geo-yo", zh: "一起拍照。", parse: "같이([가치]) + 사진(照片) + 찍어요(拍)" },
+        { kr: "같이 걸어요.", roman: "ga-chi geo-reo-yo", zh: "一起走。", parse: "같이([가치]) + 걸어요(走，連音 [거러요])" },
+        { kr: "같이 웃어요.", roman: "ga-chi u-seo-yo", zh: "一起笑。", parse: "같이([가치]) + 웃어요(笑，連音 [우서요])" },
+        { kr: "맞아요, 잘했어요.", roman: "ma-ja-yo, ja-rae-sseo-yo", zh: "沒錯，做得很好。", parse: "맞아요(對，[마자요]) + 잘했어요(做得好)" },
+        { kr: "문을 닫아요.", roman: "mu-neul da-da-yo", zh: "關門。", parse: "문(門) + 을(受格) + 닫아요(關，ㄷ+아不變，仍唸[다다요])" },
+        { kr: "닫힌 문을 열어요.", roman: "da-chin mu-neul yeo-reo-yo", zh: "打開關著的門。", parse: "닫힌(關著的，ㄷ+히→[다친]) + 문(門) + 열어요(開)" },
+        { kr: "묻힌 보물을 찾아요.", roman: "mu-chin bo-mu-reul cha-ja-yo", zh: "找埋著的寶物。", parse: "묻힌(埋著的，ㄷ+히→[무친]) + 보물(寶物) + 찾아요(找)" },
+        { kr: "겉이 바삭해요.", roman: "geo-chi ba-sa-kae-yo", zh: "外皮酥脆。", parse: "겉(外表) + 이(ㅌ+이→[거치]) + 바삭해요(酥脆)" },
+        { kr: "곁에 있어요.", roman: "gyeo-che i-sseo-yo", zh: "在身邊。", parse: "곁(旁邊) + 에(無이，不口蓋音化，唸[겨테])" },
+        { kr: "땀이 흠뻑 젖었어요.", roman: "tta-mi heum-ppeok jeo-jeo-sseo-yo", zh: "全身被汗浸濕了。", parse: "땀이([따미]) + 흠뻑(滿滿地) + 젖었어요(濕了)" },
+        { kr: "꽃잎이 떨어져요.", roman: "kkon-ni-pi tteo-reo-jyeo-yo", zh: "花瓣飄落了。", parse: "꽃잎(花瓣，[꼰닙]) + 이(主格) + 떨어져요(掉落)" },
+        { kr: "해가 쨍쨍해요.", roman: "hae-ga jjaeng-jjaeng-hae-yo", zh: "陽光烈日當空。", parse: "해(太陽) + 가(主格) + 쨍쨍해요(艷陽高照)" },
+        { kr: "학교 앞에서 만나요.", roman: "hak-kkyo a-pe-seo man-na-yo", zh: "在學校前面見面。", parse: "학교([학꾜]) + 앞(前，[아페서]) + 만나요(見面)" },
+        { kr: "학교에 일찍 가요.", roman: "hak-kkyo-e il-jjik ga-yo", zh: "早點去學校。", parse: "학교([학꾜]) + 일찍(早點) + 가요(去)" },
+        { kr: "교문에서 인사해요.", roman: "gyo-mu-ne-seo in-sa-hae-yo", zh: "在校門口打招呼。", parse: "교문(校門) + 에서(在) + 인사해요(打招呼)" },
+        { kr: "복도에서 걸어요.", roman: "bok-tto-e-seo geo-reo-yo", zh: "在走廊上用走的。", parse: "복도(走廊，緊音化 [복또]) + 에서(在) + 걸어요(走)" },
+        { kr: "운동장에서 놀아요.", roman: "un-dong-jang-e-seo no-ra-yo", zh: "在操場玩。", parse: "운동장(操場) + 에서(在) + 놀아요(玩)" },
+        { kr: "급식이 맛있어요.", roman: "geup-ssi-gi ma-si-sseo-yo", zh: "營養午餐很好吃。", parse: "급식(營養午餐，[급씩]) + 이(主格) + 맛있어요([마시써요])" },
+        { kr: "숙제를 다 했어요.", roman: "suk-jje-reul da hae-sseo-yo", zh: "作業全部寫完了。", parse: "숙제(作業，緊音化 [숙쩨]) + 다(全部) + 했어요(做完了)" },
+        { kr: "선생님과 같이 해요.", roman: "seon-saeng-nim-gwa ga-chi hae-yo", zh: "和老師一起做。", parse: "선생님(老師) + 과(和) + 같이([가치]) + 해요(做)" },
+        { kr: "가치가 높아요.", roman: "ga-chi-ga no-pa-yo", zh: "價值很高。", parse: "가치(價值，音同같이) + 가(主格) + 높아요([노파요])" },
+        { kr: "같이 연습해요!", roman: "ga-chi yeon-seu-pae-yo", zh: "一起練習吧！", parse: "같이([가치]) + 연습해요(練習，[연스패요])" },
+        { kr: "구개음화를 마스터했어요!", roman: "gu-gae-eum-hwa-reul ma-seu-teo-hae-sseo-yo", zh: "我精通口蓋音化了！", parse: "구개음화(口蓋音化) + 마스터했어요(精通了)" }
       ]
     };
 
