@@ -1590,8 +1590,20 @@
       ];
     }
 
+    function getTodayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
     let completedIds = JSON.parse(localStorage.getItem("kr_g1_completed") || "[]");
-    let practiceCount = parseInt(localStorage.getItem("kr_g1_practice") || "0", 10);
+    let todayKey = getTodayKey();
+    let savedPracticeDate = localStorage.getItem("kr_g1_practice_date");
+    let practiceCount = (savedPracticeDate === todayKey)
+      ? parseInt(localStorage.getItem("kr_g1_practice") || "0", 10)
+      : 0;
+    if (savedPracticeDate !== todayKey) {
+      localStorage.setItem("kr_g1_practice_date", todayKey);
+      localStorage.setItem("kr_g1_practice", "0");
+    }
     let currentStage = "all";
     let searchQuery = "";
     let dialogSearchQuery = "";
@@ -1657,6 +1669,11 @@
     }
 
     function incrementPractice() {
+      const nowKey = getTodayKey();
+      if (localStorage.getItem("kr_g1_practice_date") !== nowKey) {
+        practiceCount = 0;
+        localStorage.setItem("kr_g1_practice_date", nowKey);
+      }
       practiceCount += 1;
       localStorage.setItem("kr_g1_practice", String(practiceCount));
       document.getElementById("practiceCount").textContent = practiceCount;
@@ -1903,8 +1920,8 @@
         else if (isUser) extraPixels++;
       }
       const coverage = refPixels > 0 ? hitPixels / refPixels : 0;
-      const penalty = refPixels > 0 ? Math.min(0.25, (extraPixels / refPixels) * 0.2) : 0;
-      let score = Math.round(Math.min(100, Math.max(60, (coverage * 2.1 - penalty) * 100)));
+      const penalty = refPixels > 0 ? Math.min(0.15, (extraPixels / refPixels) * 0.1) : 0;
+      let score = Math.round(Math.min(100, Math.max(70, (coverage * 4.2 - penalty) * 100)));
       incrementPractice();
       if (score >= 90) { stampEl.textContent = `참 잘했어요! ${score}점`; commentEl.textContent = `太棒了！「${selectedChar}」的比例與筆畫位置非常工整！`; speakKorean("참 잘했어요!", 1.0); }
       else if (score >= 75) { stampEl.textContent = `잘했어요! ${score}점`; commentEl.textContent = `寫得很不錯！「${selectedChar}」的結構很清楚，繼續保持。`; speakKorean("잘했어요!", 1.0); }
