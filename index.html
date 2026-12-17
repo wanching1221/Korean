@@ -743,7 +743,7 @@
       }
     ];
 
-    // 對話資料庫（第 1、2、3 課完整各 50 句）
+    // 對話資料庫（第 1、2、3、4 課完整各 50 句）
     const lessonDialogs = {
       1: [
         { kr: "아기가 웃어요.", roman: "a-gi-ga u-seo-yo", zh: "寶寶在笑。", parse: "아기(寶寶) + 가(主格) + 웃어요(笑，原形 웃다)" },
@@ -900,6 +900,58 @@
         { kr: "세수를 해요.", roman: "se-su-reul hae-yo", zh: "洗臉。", parse: "세수(洗臉，母音 ㅔ) + 를(受格) + 해요(做)" },
         { kr: "베개를 베고 자요.", roman: "be-gae-reul be-go ja-yo", zh: "枕著枕頭睡覺。", parse: "베개(枕頭，ㅔ + ㅐ) + 베고(枕著) + 자요(睡)" },
         { kr: "내일 또 놀아요!", roman: "nae-il tto no-ra-yo", zh: "明天再一起玩！", parse: "내일(明天) + 또(再) + 놀아요(玩)" }
+      ],
+      4: [
+        { kr: "엄마가 요리해요.", roman: "eom-ma-ga yo-ri-hae-yo", zh: "媽媽在做菜。", parse: "엄마(媽媽，收尾音 ㅁ) + 가(主格) + 요리해요(料理)" },
+        { kr: "김밥을 먹어요.", roman: "gim-pa-beul meo-geo-yo", zh: "吃紫菜包飯。", parse: "김밥(紫菜包飯，[김빱]) + 을(受格) + 먹어요(吃)" },
+        { kr: "김밥이 맛있어요.", roman: "gim-pa-bi ma-si-sseo-yo", zh: "紫菜包飯很好吃。", parse: "김밥(紫菜包飯) + 이(主格) + 맛있어요([마시써요])" },
+        { kr: "김밥을 싸요.", roman: "gim-pa-beul ssa-yo", zh: "包紫菜包飯。", parse: "김밥(紫菜包飯) + 을(受格) + 싸요(包)" },
+        { kr: "김이 바삭해요.", roman: "gi-mi ba-sa-kae-yo", zh: "海苔脆脆的。", parse: "김(海苔，收尾音 ㅁ) + 이(主格) + 바삭해요(酥脆)" },
+        { kr: "밥을 지어요.", roman: "ba-beul ji-eo-yo", zh: "煮飯。", parse: "밥(飯) + 을(受格) + 지어요(煮，原形 짓다)" },
+        { kr: "반찬이 많아요.", roman: "ban-cha-ni ma-na-yo", zh: "小菜很多。", parse: "반찬(小菜，收尾音 ㄴ) + 이(主格) + 많아요([마나요])" },
+        { kr: "라면을 끓여요.", roman: "ra-myeo-neul kkeu-ryeo-yo", zh: "煮泡麵。", parse: "라면(泡麵，收尾音 ㄴ) + 을(受格) + 끓여요(煮沸)" },
+        { kr: "만두가 따뜻해요.", roman: "man-du-ga tta-tteu-tae-yo", zh: "餃子很溫暖。", parse: "만두(餃子，收尾音 ㄴ) + 가(主格) + 따뜻해요(溫暖)" },
+        { kr: "빵이 부드러워요.", roman: "ppa-ngi bu-deu-reo-wo-yo", zh: "麵包很軟。", parse: "빵(麵包，收尾音 ㅇ) + 이(主格) + 부드러워요(柔軟)" },
+        { kr: "곰이 잠을 자요.", roman: "go-mi ja-meul ja-yo", zh: "熊在睡覺。", parse: "곰(熊，收尾音 ㅁ) + 이(主格) + 잠을 자요(睡覺)" },
+        { kr: "공이 굴러가요.", roman: "go-ngi gul-leo-ga-yo", zh: "球滾走了。", parse: "공(球，收尾音 ㅇ) + 이(主格) + 굴러가요(滾去)" },
+        { kr: "공을 던져요.", roman: "go-ngeul deon-jyeo-yo", zh: "丟球。", parse: "공(球，收尾音 ㅇ) + 을(受格) + 던져요(丟/擲)" },
+        { kr: "공을 받아요.", roman: "go-ngeul ba-da-yo", zh: "接球。", parse: "공(球，收尾音 ㅇ) + 을(受格) + 받아요(接)" },
+        { kr: "손이 따뜻해요.", roman: "so-ni tta-tteu-tae-yo", zh: "手很暖和。", parse: "손(手，收尾音 ㄴ) + 이(主格) + 따뜻해요(暖)" },
+        { kr: "몸이 튼튼해요.", roman: "mo-mi teun-teun-hae-yo", zh: "身體很健康強壯。", parse: "몸(身體，收尾音 ㅁ) + 이(主格) + 튼튼해요(健壯)" },
+        { kr: "마음이 좋아요.", roman: "ma-eu-mi jo-a-yo", zh: "心情很好。", parse: "마음(心/心情，收尾音 ㅁ) + 이(主格) + 좋아요([조아요])" },
+        { kr: "이름이 뭐예요?", roman: "i-reu-mi mwo-ye-yo", zh: "你叫什麼名字？", parse: "이름(名字，收尾音 ㅁ) + 이(主格) + 뭐예요(是什麼)" },
+        { kr: "강아지가 귀여워요.", roman: "ga-nga-ji-ga gwi-yeo-wo-yo", zh: "小狗很可愛。", parse: "강아지(小狗，收尾音 ㅇ) + 가(主格) + 귀여워요(可愛)" },
+        { kr: "고양이가 잠을 자요.", roman: "go-ya-ngi-ga ja-meul ja-yo", zh: "貓咪在睡覺。", parse: "고양이(貓，收尾音 ㅇ) + 가(主格) + 잠을 자요(睡覺)" },
+        { kr: "방이 깨끗해요.", roman: "ba-ngi kkae-kkeu-tae-yo", zh: "房間很乾淨。", parse: "방(房間，收尾音 ㅇ) + 이(主格) + 깨끗해요(乾淨)" },
+        { kr: "방문을 열어요.", roman: "bang-mu-neul yeo-reo-yo", zh: "開房門。", parse: "방문(房門，ㅇ+ㄴ) + 을(受格) + 열어요(開)" },
+        { kr: "창문을 닫아요.", roman: "chang-mu-neul da-da-yo", zh: "關窗戶。", parse: "창문(窗戶，ㅇ+ㄴ) + 을(受格) + 닫아요(關)" },
+        { kr: "간식을 먹어요.", roman: "gan-si-geul meo-geo-yo", zh: "吃點心。", parse: "간식(點心，收尾音 ㄴ) + 을(受格) + 먹어요(吃)" },
+        { kr: "점심을 먹어요.", roman: "jeom-si-meul meo-geo-yo", zh: "吃午餐。", parse: "점심(午餐，收尾音 ㅁ) + 을(受格) + 먹어요(吃)" },
+        { kr: "저녁을 먹어요.", roman: "jeo-nyeo-geul meo-geo-yo", zh: "吃晚餐。", parse: "저녁(晚餐) + 을(受格) + 먹어요(吃)" },
+        { kr: "밤이 왔어요.", roman: "ba-mi wa-sseo-yo", zh: "夜晚來臨了。", parse: "밤(夜晚，收尾音 ㅁ) + 이(主格) + 왔어요(來了)" },
+        { kr: "아침에 일어나요.", roman: "a-chi-me i-reo-na-yo", zh: "早上起床。", parse: "아침(早上，收尾音 ㅁ) + 에(在) + 일어나요(起床)" },
+        { kr: "봄이 왔어요.", roman: "bo-mi wa-sseo-yo", zh: "春天來了。", parse: "봄(春天，收尾音 ㅁ) + 이(主格) + 왔어요(來了)" },
+        { kr: "바람이 불어요.", roman: "ba-ra-mi bu-reo-yo", zh: "風在吹。", parse: "바람(風，收尾音 ㅁ) + 이(主格) + 불어요(吹)" },
+        { kr: "구름이 많아요.", roman: "gu-reu-mi ma-na-yo", zh: "雲很多。", parse: "구름(雲，收尾音 ㅁ) + 이(主格) + 많아요([마나요])" },
+        { kr: "산이 높아요.", roman: "sa-ni no-pa-yo", zh: "山很高。", parse: "산(山，收尾音 ㄴ) + 이(主格) + 높아요([노파요])" },
+        { kr: "강이 넓어요.", roman: "ga-ngi neol-beo-yo", zh: "河很寬。", parse: "강(河，收尾音 ㅇ) + 이(主格) + 넓어요([널버요])" },
+        { kr: "눈이 많이 와요.", roman: "nu-ni ma-ni wa-yo", zh: "下很多雪。", parse: "눈(雪，收尾音 ㄴ) + 이(主格) + 많이([마니]) + 와요(來)" },
+        { kr: "돈을 모아요.", roman: "do-neul mo-a-yo", zh: "存錢。", parse: "돈(錢，收尾音 ㄴ) + 을(受格) + 모아요(收集/存)" },
+        { kr: "문제를 풀어요.", roman: "mun-je-reul pu-reo-yo", zh: "解題。", parse: "문제(問題，收尾音 ㄴ) + 를(受格) + 풀어요(解開)" },
+        { kr: "신문을 읽어요.", roman: "sin-mu-neul il-geo-yo", zh: "看報紙。", parse: "신문(報紙，ㄴ+ㄴ) + 을(受格) + 읽어요([일거요])" },
+        { kr: "사진을 찍어요.", roman: "sa-ji-neul jji-geo-yo", zh: "拍照。", parse: "사진(照片，收尾音 ㄴ) + 을(受格) + 찍어요(拍)" },
+        { kr: "편지를 써요.", roman: "pyeon-ji-reul sseo-yo", zh: "寫信。", parse: "편지(信，收尾音 ㄴ) + 를(受格) + 써요(寫)" },
+        { kr: "음식이 맛있어요.", roman: "eum-si-gi ma-si-sseo-yo", zh: "食物很好吃。", parse: "음식(食物，收尾音 ㅁ) + 이(主格) + 맛있어요([마시써요])" },
+        { kr: "그림을 그려요.", roman: "geu-ri-meul geu-ryeo-yo", zh: "畫畫。", parse: "그림(圖畫，收尾音 ㅁ) + 을(受格) + 그려요(畫)" },
+        { kr: "꿈을 꿔요.", roman: "kku-meul kkwo-yo", zh: "做夢。", parse: "꿈(夢，收尾音 ㅁ) + 을(受格) + 꿔요(做夢)" },
+        { kr: "장난감을 정리해요.", roman: "jang-nan-ga-meul jeong-ni-hae-yo", zh: "收拾玩具。", parse: "장난감(玩具，ㅇ+ㄴ+ㅁ) + 을(受格) + 정리해요([정니해요])" },
+        { kr: "음악을 들어요.", roman: "eu-ma-geul deu-reo-yo", zh: "聽音樂。", parse: "음악(音樂，收尾音 ㅁ) + 을(受格) + 들어요(聽)" },
+        { kr: "운동을 해요.", roman: "un-do-ngeul hae-yo", zh: "做運動。", parse: "운동(運動，ㄴ+ㅇ) + 을(受格) + 해요(做)" },
+        { kr: "가방이 무거워요.", roman: "ga-ba-ngi mu-geo-wo-yo", zh: "書包很重。", parse: "가방(書包，收尾音 ㅇ) + 이(主格) + 무거워요(重)" },
+        { kr: "선물을 받아요.", roman: "seon-mu-reul ba-da-yo", zh: "收禮物。", parse: "선물(禮物，收尾音 ㄴ) + 을(受格) + 받아요(收)" },
+        { kr: "수영을 해요.", roman: "su-yeo-ngeul hae-yo", zh: "游泳。", parse: "수영(游泳，收尾音 ㅇ) + 을(受格) + 해요(做)" },
+        { kr: "정답을 맞혀요.", roman: "jeong-da-beul ma-chyeo-yo", zh: "猜對答案。", parse: "정답(正確答案，收尾音 ㅇ) + 을(受格) + 맞혀요(猜中)" },
+        { kr: "참 잘했어요!", roman: "cham ja-rae-sseo-yo", zh: "做得真好！", parse: "참(真，收尾音 ㅁ) + 잘했어요(做得很好)" }
       ]
     };
 
