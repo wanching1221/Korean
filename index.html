@@ -743,7 +743,7 @@
       }
     ];
 
-    // 對話資料庫（第 1～7 課完整各 50 句，共 350 句）
+    // 對話資料庫（第 1～8 課完整各 50 句，共 400 句）
     const lessonDialogs = {
       1: [
         { kr: "아기가 웃어요.", roman: "a-gi-ga u-seo-yo", zh: "寶寶在笑。", parse: "아기(寶寶) + 가(主格) + 웃어요(笑，原形 웃다)" },
@@ -1108,6 +1108,58 @@
         { kr: "진짜 재미있어요!", roman: "jin-jja jae-mi-i-sseo-yo", zh: "真的很有趣！", parse: "진짜(真的，緊音 ㅉ) + 재미있어요(有趣)" },
         { kr: "깜짝 놀랐어요.", roman: "kkam-jjak nol-la-sseo-yo", zh: "嚇了一跳。", parse: "깜짝(嚇一跳，緊音 ㄲ+ㅉ) + 놀랐어요(驚訝)" },
         { kr: "쌍자음을 잘 읽어요!", roman: "ssang-ja-eu-meul jal il-geo-yo", zh: "雙子音唸得很好！", parse: "쌍자음(雙子音，緊音 ㅆ) + 을(受格) + 잘 읽어요(唸得好)" }
+      ],
+      8: [
+        { kr: "코가 간지러워요.", roman: "ko-ga gan-ji-reo-wo-yo", zh: "鼻子癢癢的。", parse: "코(鼻子，送氣音 ㅋ) + 가(主格) + 간지러워요(癢)" },
+        { kr: "코끼리가 커요.", roman: "ko-kki-ri-ga keo-yo", zh: "大象很大。", parse: "코끼리(大象，送氣音 ㅋ + 緊音 ㄲ) + 커요(大，送氣音 ㅋ)" },
+        { kr: "카메라가 좋아요.", roman: "ka-me-ra-ga jo-a-yo", zh: "相機很好。", parse: "카메라(相機，送氣音 ㅋ) + 가(主格) + 좋아요([조아요])" },
+        { kr: "카드를 써요.", roman: "ka-deu-reul sseo-yo", zh: "寫卡片。", parse: "카드(卡片，送氣音 ㅋ) + 를(受格) + 써요(寫)" },
+        { kr: "카페에 가요.", roman: "ka-pe-e ga-yo", zh: "去咖啡廳。", parse: "카페(咖啡廳，ㅋ + ㅍ) + 에(往) + 가요(去)" },
+        { kr: "커피를 마셔요.", roman: "keo-pi-reul ma-syeo-yo", zh: "喝咖啡。", parse: "커피(咖啡，ㅋ + ㅍ) + 를(受格) + 마셔요(喝)" },
+        { kr: "케이크가 달아요.", roman: "ke-i-keu-ga da-ra-yo", zh: "蛋糕很甜。", parse: "케이크(蛋糕，送氣音 ㅋ) + 가(主格) + 달아요(甜)" },
+        { kr: "키가 많이 컸어요.", roman: "ki-ga ma-ni keo-sseo-yo", zh: "長高了很多。", parse: "키(身高，送氣音 ㅋ) + 많이([마니]) + 컸어요(變大了，ㅋ)" },
+        { kr: "컵에 물을 담아요.", roman: "keo-be mu-reul da-ma-yo", zh: "把水裝進杯子。", parse: "컵(杯子，送氣音 ㅋ) + 에(連音 [커베]) + 물을 담아요(裝水)" },
+        { kr: "칼로 사과를 잘라요.", roman: "kal-lo sa-gwa-reul jal-la-yo", zh: "用刀切蘋果。", parse: "칼(刀，送氣音 ㅋ) + 로(用) + 사과(蘋果) + 잘라요(切)" },
+        { kr: "쿠키를 구워요.", roman: "ku-ki-reul gu-wo-yo", zh: "烤餅乾。", parse: "쿠키(餅乾，送氣音 ㅋ) + 를(受格) + 구워요(烤)" },
+        { kr: "크기가 커요.", roman: "keu-gi-ga keo-yo", zh: "尺寸很大。", parse: "크기(尺寸，送氣音 ㅋ) + 가(主格) + 커요(大)" },
+        { kr: "타조가 빨리 달려요.", roman: "ta-jo-ga ppal-li dal-lyeo-yo", zh: "鴕鳥跑得很快。", parse: "타조(鴕鳥，送氣音 ㅌ) + 빨리(快) + 달려요(跑)" },
+        { kr: "타월이 깨끗해요.", roman: "ta-wo-ri kkae-kkeu-tae-yo", zh: "毛巾很乾淨。", parse: "타월(毛巾，送氣音 ㅌ) + 이(主格) + 깨끗해요(乾淨)" },
+        { kr: "토마토가 빨개요.", roman: "to-ma-to-ga ppal-gae-yo", zh: "番茄紅通通的。", parse: "토마토(番茄，兩個 ㅌ) + 가(主格) + 빨개요(紅)" },
+        { kr: "토요일에 쉬어요.", roman: "to-yo-i-re swi-eo-yo", zh: "星期六休息。", parse: "토요일(星期六，送氣音 ㅌ) + 에(在) + 쉬어요(休息)" },
+        { kr: "택시를 타요.", roman: "taek-ssi-reul ta-yo", zh: "搭計程車。", parse: "택시(計程車，[택씨]) + 를(受格) + 타요(搭乘，ㅌ)" },
+        { kr: "텔레비전을 꺼요.", roman: "tel-le-bi-jeo-neul kkeo-yo", zh: "關電視。", parse: "텔레비전(電視，送氣音 ㅌ) + 을(受格) + 꺼요(關)" },
+        { kr: "트럭이 지나가요.", roman: "teu-reo-gi ji-na-ga-yo", zh: "卡車經過。", parse: "트럭(卡車，送氣音 ㅌ) + 이(主格) + 지나가요(經過)" },
+        { kr: "티셔츠를 입어요.", roman: "ti-syeo-cheu-reul i-beo-yo", zh: "穿T恤。", parse: "티셔츠(T恤，ㅌ + ㅊ) + 를(受格) + 입어요(穿)" },
+        { kr: "포도를 씻어요.", roman: "po-do-reul ssi-seo-yo", zh: "洗葡萄。", parse: "포도(葡萄，送氣音 ㅍ) + 를(受格) + 씻어요(洗)" },
+        { kr: "포크로 먹어요.", roman: "po-keu-ro meo-geo-yo", zh: "用叉子吃。", parse: "포크(叉子，ㅍ + ㅋ) + 로(用) + 먹어요(吃)" },
+        { kr: "피아노를 쳐요.", roman: "pi-a-no-reul chyeo-yo", zh: "彈鋼琴。", parse: "피아노(鋼琴，送氣音 ㅍ) + 를(受格) + 쳐요(彈奏，ㅊ)" },
+        { kr: "피자가 맛있어요.", roman: "pi-ja-ga ma-si-sseo-yo", zh: "披薩很好吃。", parse: "피자(披薩，送氣音 ㅍ) + 가(主格) + 맛있어요([마시써요])" },
+        { kr: "파란색이 좋아요.", roman: "pa-ran-sae-gi jo-a-yo", zh: "我喜歡藍色。", parse: "파란색(藍色，送氣音 ㅍ) + 이(主格) + 좋아요([조아요])" },
+        { kr: "파리가 날아요.", roman: "pa-ri-ga na-ra-yo", zh: "蒼蠅在飛。", parse: "파리(蒼蠅，送氣音 ㅍ) + 가(主格) + 날아요(飛)" },
+        { kr: "파도를 봐요.", roman: "pa-do-reul bwa-yo", zh: "看海浪。", parse: "파도(海浪，送氣音 ㅍ) + 를(受格) + 봐요(看)" },
+        { kr: "편지를 보내요.", roman: "pyeon-ji-reul bo-nae-yo", zh: "寄信。", parse: "편지(信，送氣音 ㅍ) + 를(受格) + 보내요(寄出)" },
+        { kr: "표지를 봐요.", roman: "pyo-ji-reul bwa-yo", zh: "看封面。", parse: "표지(封面，送氣音 ㅍ) + 를(受格) + 봐요(看)" },
+        { kr: "풀을 붙여요.", roman: "pu-reul bu-chyeo-yo", zh: "塗膠水黏貼。", parse: "풀(膠水，送氣音 ㅍ) + 을(受格) + 붙여요(黏，[부쳐요])" },
+        { kr: "풍선이 날아가요.", roman: "pung-seo-ni na-ra-ga-yo", zh: "氣球飛走了。", parse: "풍선(氣球，送氣音 ㅍ) + 이(主格) + 날아가요(飛走)" },
+        { kr: "치마가 예뻐요.", roman: "chi-ma-ga ye-ppeo-yo", zh: "裙子很漂亮。", parse: "치마(裙子，送氣音 ㅊ) + 가(主格) + 예뻐요(漂亮)" },
+        { kr: "치약을 짜요.", roman: "chi-ya-geul jja-yo", zh: "擠牙膏。", parse: "치약(牙膏，送氣音 ㅊ) + 을(受格) + 짜요(擠)" },
+        { kr: "칫솔을 사요.", roman: "chit-sso-reul sa-yo", zh: "買牙刷。", parse: "칫솔(牙刷，[칟쏠]) + 을(受格) + 사요(買)" },
+        { kr: "차를 마셔요.", roman: "cha-reul ma-syeo-yo", zh: "喝茶。", parse: "차(茶，送氣音 ㅊ) + 를(受格) + 마셔요(喝)" },
+        { kr: "차가 많이 막혀요.", roman: "cha-ga ma-ni ma-kyeo-yo", zh: "非常塞車。", parse: "차(車，送氣音 ㅊ) + 많이([마니]) + 막혀요(塞車，[마켜요])" },
+        { kr: "창문을 열어요.", roman: "chang-mu-neul yeo-reo-yo", zh: "開窗戶。", parse: "창문(窗戶，送氣音 ㅊ) + 을(受格) + 열어요(開)" },
+        { kr: "참새가 날아요.", roman: "cham-sae-ga na-ra-yo", zh: "麻雀在飛。", parse: "참새(麻雀，送氣音 ㅊ) + 가(主格) + 날아요(飛)" },
+        { kr: "초콜릿을 좋아해요.", roman: "cho-kol-li-seul jo-a-hae-yo", zh: "我喜歡巧克力。", parse: "초콜릿(巧克力，ㅊ + ㅋ) + 을(受格) + 좋아해요(喜歡)" },
+        { kr: "초록색을 칠해요.", roman: "cho-rok-ssae-geul chi-rae-yo", zh: "塗上綠色。", parse: "초록색(綠色，ㅊ) + 을(受格) + 칠해요(塗色，ㅊ)" },
+        { kr: "촛불을 켜요.", roman: "chot-ppu-reul kyeo-yo", zh: "點燃蠟燭。", parse: "촛불(燭火，[촏뿔]) + 을(受格) + 켜요(點亮，ㅋ)" },
+        { kr: "춤을 춰요.", roman: "chu-meul chwo-yo", zh: "跳舞。", parse: "춤(舞，送氣音 ㅊ) + 을(受格) + 춰요(跳，ㅊ)" },
+        { kr: "치킨을 먹어요.", roman: "chi-ki-neul meo-geo-yo", zh: "吃炸雞。", parse: "치킨(炸雞，ㅊ + ㅋ) + 을(受格) + 먹어요(吃)" },
+        { kr: "친구에게 전화해요.", roman: "chin-gu-e-ge jeon-hwa-hae-yo", zh: "打電話給朋友。", parse: "친구(朋友，ㅊ) + 에게(給) + 전화해요(打電話)" },
+        { kr: "책가방을 메요.", roman: "chaek-kka-ba-ngeul me-yo", zh: "背書包。", parse: "책가방(書包，[책까방]) + 을(受格) + 메요(背)" },
+        { kr: "크레파스로 그려요.", roman: "keu-re-pa-seu-ro geu-ryeo-yo", zh: "用蠟筆畫畫。", parse: "크레파스(蠟筆，ㅋ + ㅍ) + 로(用) + 그려요(畫)" },
+        { kr: "터널을 지나요.", roman: "teo-neo-reul ji-na-yo", zh: "通過隧道。", parse: "터널(隧道，送氣音 ㅌ) + 을(受格) + 지나요(經過)" },
+        { kr: "펭귄이 귀여워요.", roman: "peng-gwi-ni gwi-yeo-wo-yo", zh: "企鵝很可愛。", parse: "펭귄(企鵝，送氣音 ㅍ) + 이(主格) + 귀여워요(可愛)" },
+        { kr: "체조를 해요.", roman: "che-jo-reul hae-yo", zh: "做體操。", parse: "체조(體操，送氣音 ㅊ) + 를(受格) + 해요(做)" },
+        { kr: "거센소리를 잘해요!", roman: "geo-sen-so-ri-reul ja-rae-yo", zh: "送氣音唸得真好！", parse: "거센소리(送氣音) + 를(受格) + 잘해요(做得好，[자래요])" }
       ]
     };
 
