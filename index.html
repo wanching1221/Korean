@@ -743,7 +743,7 @@
       }
     ];
 
-    // 對話資料庫（第 1～6 課完整各 50 句，共 300 句）
+    // 對話資料庫（第 1～7 課完整各 50 句，共 350 句）
     const lessonDialogs = {
       1: [
         { kr: "아기가 웃어요.", roman: "a-gi-ga u-seo-yo", zh: "寶寶在笑。", parse: "아기(寶寶) + 가(主格) + 웃어요(笑，原形 웃다)" },
@@ -1056,6 +1056,58 @@
         { kr: "식사를 해요.", roman: "sik-ssa-reul hae-yo", zh: "用餐。", parse: "식사(用餐，緊音化 [식싸]) + 를(受格) + 해요(做)" },
         { kr: "목소리가 커요.", roman: "mok-sso-ri-ga keo-yo", zh: "聲音很大。", parse: "목소리(聲音，緊音化 [목쏘리]) + 가(主格) + 커요(大)" },
         { kr: "받침 규칙을 알았어요!", roman: "bat-chim gyu-chi-geul a-ra-sseo-yo", zh: "我學會收尾音規則了！", parse: "받침(收尾音) + 규칙(規則) + 을(連音 [규치글]) + 알았어요(知道了)" }
+      ],
+      7: [
+        { kr: "토끼가 귀여워요.", roman: "to-kki-ga gwi-yeo-wo-yo", zh: "兔子很可愛。", parse: "토끼(兔子，緊音 ㄲ) + 가(主格) + 귀여워요(可愛)" },
+        { kr: "토끼가 당근을 먹어요.", roman: "to-kki-ga dang-geu-neul meo-geo-yo", zh: "兔子吃紅蘿蔔。", parse: "토끼(兔子) + 당근(紅蘿蔔) + 을(受格) + 먹어요(吃)" },
+        { kr: "토끼가 깡충깡충 뛰어요.", roman: "to-kki-ga kkang-chung-kkang-chung ttwi-eo-yo", zh: "兔子蹦蹦跳跳地跑。", parse: "토끼(兔子) + 깡충깡충(蹦蹦跳跳) + 뛰어요(跳，緊音 ㄸ)" },
+        { kr: "까치가 울어요.", roman: "kka-chi-ga u-reo-yo", zh: "喜鵲在叫。", parse: "까치(喜鵲，緊音 ㄲ) + 가(主格) + 울어요(叫/哭)" },
+        { kr: "꼬리가 길어요.", roman: "kko-ri-ga gi-reo-yo", zh: "尾巴很長。", parse: "꼬리(尾巴，緊音 ㄲ) + 가(主格) + 길어요(長)" },
+        { kr: "꿈을 꿨어요.", roman: "kku-meul kkwo-sseo-yo", zh: "我做了一個夢。", parse: "꿈(夢，緊音 ㄲ) + 을(受格) + 꿨어요(做了夢)" },
+        { kr: "꿀이 달아요.", roman: "kku-ri da-ra-yo", zh: "蜂蜜很甜。", parse: "꿀(蜂蜜，緊音 ㄲ) + 이(主格，連音 [꾸리]) + 달아요(甜)" },
+        { kr: "꽃이 피었어요.", roman: "kko-chi pi-eo-sseo-yo", zh: "花開了。", parse: "꽃(花，緊音 ㄲ) + 이(連音 [꼬치]) + 피었어요(開了)" },
+        { kr: "끝났어요.", roman: "kkeun-na-sseo-yo", zh: "結束了。", parse: "끝(結束，緊音 ㄲ) + 났어요(鼻音化 [끈나써요])" },
+        { kr: "깨끗하게 씻어요.", roman: "kkae-kkeu-ta-ge ssi-seo-yo", zh: "洗得乾乾淨淨。", parse: "깨끗하게(乾淨地，緊音 ㄲ) + 씻어요(洗，緊音 ㅆ)" },
+        { kr: "떡을 먹어요.", roman: "tteo-geul meo-geo-yo", zh: "吃年糕。", parse: "떡(年糕，緊音 ㄸ) + 을(連音 [떠글]) + 먹어요(吃)" },
+        { kr: "떡볶이가 매워요.", roman: "tteok-ppo-kki-ga mae-wo-yo", zh: "辣炒年糕很辣。", parse: "떡볶이(辣炒年糕，[떡뽀끼]) + 가(主格) + 매워요(辣)" },
+        { kr: "딸기가 맛있어요.", roman: "ttal-gi-ga ma-si-sseo-yo", zh: "草莓很好吃。", parse: "딸기(草莓，緊音 ㄸ) + 가(主格) + 맛있어요([마시써요])" },
+        { kr: "따뜻한 물을 마셔요.", roman: "tta-tteu-tan mu-reul ma-syeo-yo", zh: "喝溫水。", parse: "따뜻한(溫暖的，緊音 ㄸ) + 물(水) + 마셔요(喝)" },
+        { kr: "땀이 많이 나요.", roman: "tta-mi ma-ni na-yo", zh: "流很多汗。", parse: "땀(汗，緊音 ㄸ) + 이(主格) + 많이([마니]) + 나요(流出)" },
+        { kr: "땅이 넓어요.", roman: "tta-ngi neol-beo-yo", zh: "土地很廣闊。", parse: "땅(土地，緊音 ㄸ) + 이(主格) + 넓어요([널버요])" },
+        { kr: "뚜껑을 닫아요.", roman: "ttu-kkeo-ngeul da-da-yo", zh: "蓋上蓋子。", parse: "뚜껑(蓋子，緊音 ㄸ+ㄲ) + 을(受格) + 닫아요(關/蓋)" },
+        { kr: "똑똑해요.", roman: "ttok-tto-kae-yo", zh: "很聰明。", parse: "原形 똑똑하다(聰明，緊音 ㄸ)" },
+        { kr: "뛰지 마세요.", roman: "ttwi-ji ma-se-yo", zh: "請不要跑跳。", parse: "뛰지 마세요(請勿奔跑，緊音 ㄸ)" },
+        { kr: "뜰에 꽃이 있어요.", roman: "tteu-re kko-chi i-sseo-yo", zh: "院子裡有花。", parse: "뜰(庭院，緊音 ㄸ) + 에(在) + 꽃(花，緊音 ㄲ)" },
+        { kr: "아빠가 와요.", roman: "a-ppa-ga wa-yo", zh: "爸爸來了。", parse: "아빠(爸爸，緊音 ㅃ) + 가(主格) + 와요(來)" },
+        { kr: "오빠가 멋져요.", roman: "o-ppa-ga meot-jyeo-yo", zh: "哥哥很帥。", parse: "오빠(哥哥，緊音 ㅃ) + 가(主格) + 멋져요(帥氣)" },
+        { kr: "빵을 사요.", roman: "ppa-ngeul sa-yo", zh: "買麵包。", parse: "빵(麵包，緊音 ㅃ) + 을(受格) + 사요(買)" },
+        { kr: "빨간색을 좋아해요.", roman: "ppal-gan-sae-geul jo-a-hae-yo", zh: "我喜歡紅色。", parse: "빨간색(紅色，緊音 ㅃ) + 을(受格) + 좋아해요(喜歡)" },
+        { kr: "빨래를 해요.", roman: "ppal-lae-reul hae-yo", zh: "洗衣服。", parse: "빨래(洗滌衣物，緊音 ㅃ) + 를(受格) + 해요(做)" },
+        { kr: "빨리 오세요.", roman: "ppal-li o-se-yo", zh: "請快點來。", parse: "빨리(快點，緊音 ㅃ) + 오세요(請來)" },
+        { kr: "뽀뽀해요.", roman: "ppo-ppo-hae-yo", zh: "親親。", parse: "뽀뽀(親親，緊音 ㅃ) + 해요(做)" },
+        { kr: "뿔이 있어요.", roman: "ppu-ri i-sseo-yo", zh: "有角。", parse: "뿔(角，緊音 ㅃ) + 이(主格) + 있어요(有)" },
+        { kr: "뿌리가 깊어요.", roman: "ppu-ri-ga gi-peo-yo", zh: "根很深。", parse: "뿌리(根，緊音 ㅃ) + 가(主格) + 깊어요(深)" },
+        { kr: "예뻐요!", roman: "ye-ppeo-yo", zh: "好漂亮！", parse: "原形 예쁘다(漂亮，緊音 ㅃ)" },
+        { kr: "바빠요.", roman: "ba-ppa-yo", zh: "很忙。", parse: "原形 바쁘다(忙碌，緊音 ㅃ)" },
+        { kr: "기뻐요.", roman: "gi-ppeo-yo", zh: "很開心。", parse: "原形 기쁘다(高興，緊音 ㅃ)" },
+        { kr: "싸우지 마세요.", roman: "ssa-u-ji ma-se-yo", zh: "請不要吵架。", parse: "싸우지 마세요(別吵架，緊音 ㅆ)" },
+        { kr: "쌀이 많아요.", roman: "ssa-ri ma-na-yo", zh: "米很多。", parse: "쌀(米，緊音 ㅆ) + 이(主格) + 많아요([마나요])" },
+        { kr: "쓰레기를 버려요.", roman: "sseu-re-gi-reul beo-ryeo-yo", zh: "丟垃圾。", parse: "쓰레기(垃圾，緊音 ㅆ) + 를(受格) + 버려요(丟)" },
+        { kr: "글씨를 써요.", roman: "geul-ssi-reul sseo-yo", zh: "寫字。", parse: "글씨(字，緊音 ㅆ) + 를(受格) + 써요(寫，緊音 ㅆ)" },
+        { kr: "날씨가 쌀쌀해요.", roman: "nal-ssi-ga ssal-ssal-hae-yo", zh: "天氣涼涼的。", parse: "날씨(天氣，緊音 ㅆ) + 쌀쌀해요(涼冷)" },
+        { kr: "아저씨가 친절해요.", roman: "a-jeo-ssi-ga chin-jeo-rae-yo", zh: "大叔很親切。", parse: "아저씨(大叔，緊音 ㅆ) + 가(主格) + 친절해요(親切)" },
+        { kr: "씨앗을 심어요.", roman: "ssi-a-seul si-meo-yo", zh: "種下種子。", parse: "씨앗(種子，緊音 ㅆ) + 을(受格) + 심어요(種)" },
+        { kr: "값이 싸요.", roman: "gap-ssi ssa-yo", zh: "價格很便宜。", parse: "값(價格，[갑씨]) + 싸요(便宜，緊音 ㅆ)" },
+        { kr: "짜장면을 먹어요.", roman: "jja-jang-myeo-neul meo-geo-yo", zh: "吃炸醬麵。", parse: "짜장면(炸醬麵，緊音 ㅉ) + 을(受格) + 먹어요(吃)" },
+        { kr: "음식이 짜요.", roman: "eum-si-gi jja-yo", zh: "食物很鹹。", parse: "음식(食物) + 이(主格) + 짜요(鹹，緊音 ㅉ)" },
+        { kr: "찌개가 맛있어요.", roman: "jji-gae-ga ma-si-sseo-yo", zh: "鍋湯很好吃。", parse: "찌개(韓式鍋湯，緊音 ㅉ) + 가(主格) + 맛있어요(好吃)" },
+        { kr: "쪽지를 써요.", roman: "jjok-jji-reul sseo-yo", zh: "寫紙條。", parse: "쪽지(紙條，緊音 ㅉ) + 를(受格) + 써요(寫)" },
+        { kr: "짝꿍과 같이 앉아요.", roman: "jjak-kkung-gwa ga-chi an-ja-yo", zh: "和同桌一起坐。", parse: "짝꿍(同桌夥伴，緊音 ㅉ+ㄲ) + 같이(一起)" },
+        { kr: "짧은 머리가 어울려요.", roman: "jjal-beun meo-ri-ga eo-ul-lyeo-yo", zh: "短髮很適合。", parse: "짧은(短的，緊音 ㅉ) + 머리(頭髮) + 어울려요(適合)" },
+        { kr: "쪼그리고 앉아요.", roman: "jjo-geu-ri-go an-ja-yo", zh: "蹲著坐。", parse: "쪼그리고(蹲著，緊音 ㅉ) + 앉아요(坐)" },
+        { kr: "진짜 재미있어요!", roman: "jin-jja jae-mi-i-sseo-yo", zh: "真的很有趣！", parse: "진짜(真的，緊音 ㅉ) + 재미있어요(有趣)" },
+        { kr: "깜짝 놀랐어요.", roman: "kkam-jjak nol-la-sseo-yo", zh: "嚇了一跳。", parse: "깜짝(嚇一跳，緊音 ㄲ+ㅉ) + 놀랐어요(驚訝)" },
+        { kr: "쌍자음을 잘 읽어요!", roman: "ssang-ja-eu-meul jal il-geo-yo", zh: "雙子音唸得很好！", parse: "쌍자음(雙子音，緊音 ㅆ) + 을(受格) + 잘 읽어요(唸得好)" }
       ]
     };
 
