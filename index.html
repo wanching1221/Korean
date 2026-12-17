@@ -743,7 +743,7 @@
       }
     ];
 
-    // 對話資料庫（第 1 課 50 句 + 第 2 課 50 句完整收錄）
+    // 對話資料庫（第 1、2、3 課完整各 50 句）
     const lessonDialogs = {
       1: [
         { kr: "아기가 웃어요.", roman: "a-gi-ga u-seo-yo", zh: "寶寶在笑。", parse: "아기(寶寶) + 가(主格) + 웃어요(笑，原形 웃다)" },
@@ -848,6 +848,58 @@
         { kr: "코로 냄새를 맡아요.", roman: "ko-ro naem-sae-reul ma-ta-yo", zh: "用鼻子聞味道。", parse: "코(鼻子) + 로(用) + 냄새(味道) + 맡아요(聞)" },
         { kr: "손으로 만져요.", roman: "so-neu-ro man-jyeo-yo", zh: "用手摸。", parse: "손(手) + 으로(用) + 만져요(摸)" },
         { kr: "발로 걸어요.", roman: "bal-lo geo-reo-yo", zh: "用腳走路。", parse: "발(腳) + 로(用) + 걸어요(走)" }
+      ],
+      3: [
+        { kr: "내일 만나요.", roman: "nae-il man-na-yo", zh: "明天見。", parse: "내일(明天，母音 ㅐ) + 만나요(見面)" },
+        { kr: "내일 학교에 가요.", roman: "nae-il hak-kkyo-e ga-yo", zh: "明天去學校。", parse: "내일(明天) + 학교(學校，[학꾜]) + 에(往) + 가요(去)" },
+        { kr: "내일 비가 와요.", roman: "nae-il bi-ga wa-yo", zh: "明天會下雨。", parse: "내일(明天) + 비(雨) + 가(主格) + 와요(來)" },
+        { kr: "내일 시간 있어요?", roman: "nae-il si-gan i-sseo-yo", zh: "明天有時間嗎？", parse: "내일(明天) + 시간(時間) + 있어요(有嗎)" },
+        { kr: "친구가 많아요.", roman: "chin-gu-ga ma-na-yo", zh: "朋友很多。", parse: "친구(朋友) + 가(主格) + 많아요(多，[마나요])" },
+        { kr: "친구와 놀아요.", roman: "chin-gu-wa no-ra-yo", zh: "和朋友一起玩。", parse: "친구(朋友) + 와(和) + 놀아요(玩)" },
+        { kr: "친구 집에 가요.", roman: "chin-gu ji-be ga-yo", zh: "去朋友家。", parse: "친구(朋友) + 집(家) + 에(往) + 가요(去)" },
+        { kr: "새 친구를 사귀어요.", roman: "sae chin-gu-reul sa-gwi-eo-yo", zh: "交新朋友。", parse: "새(新的) + 친구(朋友) + 를(受格) + 사귀어요(結交)" },
+        { kr: "개가 짖어요.", roman: "gae-ga ji-jeo-yo", zh: "狗在叫。", parse: "개(狗，母音 ㅐ) + 가(主格) + 짖어요(吠叫)" },
+        { kr: "게가 옆으로 걸어요.", roman: "ge-ga yeo-peu-ro geo-reo-yo", zh: "螃蟹橫著走。", parse: "게(螃蟹，母音 ㅔ) + 가(主格) + 옆으로(往旁邊) + 걸어요(走)" },
+        { kr: "새가 노래해요.", roman: "sae-ga no-rae-hae-yo", zh: "小鳥在唱歌。", parse: "새(鳥，母音 ㅐ) + 가(主格) + 노래해요(唱歌)" },
+        { kr: "세 시에 만나요.", roman: "se si-e man-na-yo", zh: "三點見。", parse: "세(三，母音 ㅔ) + 시(點) + 에(在) + 만나요(見面)" },
+        { kr: "배가 고파요.", roman: "bae-ga go-pa-yo", zh: "肚子餓了。", parse: "배(肚子，母音 ㅐ) + 가(主格) + 고파요(餓)" },
+        { kr: "배를 타요.", roman: "bae-reul ta-yo", zh: "搭船。", parse: "배(船，母音 ㅐ) + 를(受格) + 타요(搭乘)" },
+        { kr: "배가 달아요.", roman: "bae-ga da-ra-yo", zh: "梨子很甜。", parse: "배(梨子，母音 ㅐ) + 가(主格) + 달아요(甜)" },
+        { kr: "해가 밝아요.", roman: "hae-ga bal-ga-yo", zh: "太陽很明亮。", parse: "해(太陽，母音 ㅐ) + 가(主格) + 밝아요(明亮)" },
+        { kr: "제 가방이에요.", roman: "je ga-ba-ngi-e-yo", zh: "是我的書包。", parse: "제(我的謙稱，母音 ㅔ) + 가방(書包) + 이에요(是)" },
+        { kr: "네, 알겠어요.", roman: "ne, al-ge-sseo-yo", zh: "好的，我知道了。", parse: "네(是，母音 ㅔ) + 알겠어요(知道了)" },
+        { kr: "메모해요.", roman: "me-mo-hae-yo", zh: "做筆記。", parse: "메모(筆記，母音 ㅔ) + 해요(做)" },
+        { kr: "카메라로 찍어요.", roman: "ka-me-ra-ro jji-geo-yo", zh: "用相機拍。", parse: "카메라(相機) + 로(用) + 찍어요(拍)" },
+        { kr: "회사에 가요.", roman: "hoe-sa-e ga-yo", zh: "去公司。", parse: "회사(公司，複合母音 ㅚ) + 에(往) + 가요(去)" },
+        { kr: "외국에 가고 싶어요.", roman: "oe-gu-ge ga-go si-peo-yo", zh: "想去外國。", parse: "외국(外國，母音 ㅚ) + 에(往) + 가고 싶어요(想去)" },
+        { kr: "죄송해요.", roman: "joe-song-hae-yo", zh: "對不起／抱歉。", parse: "죄송(抱歉，母音 ㅚ) + 해요(做)" },
+        { kr: "최고예요!", roman: "choe-go-ye-yo", zh: "太棒了！最棒！", parse: "최고(最高/最棒，母音 ㅚ) + 예요(是)" },
+        { kr: "왜 그래요?", roman: "wae geu-rae-yo", zh: "怎麼了？為什麼？", parse: "왜(為什麼，複合母音 ㅙ) + 그래요(那樣)" },
+        { kr: "돼지가 귀여워요.", roman: "dwae-ji-ga gwi-yeo-wo-yo", zh: "小豬很可愛。", parse: "돼지(豬，母音 ㅙ) + 가(主格) + 귀여워요(可愛)" },
+        { kr: "웨딩드레스가 예뻐요.", roman: "we-ding-deu-reu-seu-ga ye-ppeo-yo", zh: "婚紗很漂亮。", parse: "웨딩(婚禮，母音 ㅞ) + 드레스(洋裝) + 예뻐요(漂亮)" },
+        { kr: "스웨터를 입어요.", roman: "seu-we-teo-reul i-beo-yo", zh: "穿毛衣。", parse: "스웨터(毛衣，母音 ㅞ) + 를(受格) + 입어요(穿)" },
+        { kr: "케이크를 잘라요.", roman: "ke-i-keu-reul jal-la-yo", zh: "切蛋糕。", parse: "케이크(蛋糕，母音 ㅔ) + 를(受格) + 잘라요(切)" },
+        { kr: "텔레비전을 봐요.", roman: "tel-le-bi-jeo-neul bwa-yo", zh: "看電視。", parse: "텔레비전(電視) + 을(受格) + 봐요(看)" },
+        { kr: "게임을 해요.", roman: "ge-i-meul hae-yo", zh: "玩遊戲。", parse: "게임(遊戲) + 을(受格) + 해요(做/玩)" },
+        { kr: "노래를 불러요.", roman: "no-rae-reul bul-leo-yo", zh: "唱歌。", parse: "노래(歌曲，母音 ㅐ) + 를(受格) + 불러요(唱)" },
+        { kr: "재미있어요.", roman: "jae-mi-i-sseo-yo", zh: "很有趣。", parse: "재미(樂趣，母音 ㅐ) + 있어요(有)" },
+        { kr: "예뻐요.", roman: "ye-ppeo-yo", zh: "很漂亮。", parse: "原形 예쁘다(漂亮)，母音 ㅖ" },
+        { kr: "시계를 봐요.", roman: "si-gye-reul bwa-yo", zh: "看時鐘／手錶。", parse: "시계(鐘錶，母音 ㅖ) + 를(受格) + 봐요(看)" },
+        { kr: "얘기해요.", roman: "yae-gi-hae-yo", zh: "聊聊／說話。", parse: "얘기(話，母音 ㅒ，이야기 縮略) + 해요(做)" },
+        { kr: "얘가 제 동생이에요.", roman: "yae-ga je dong-saeng-i-e-yo", zh: "這孩子是我弟妹。", parse: "얘(這孩子，母音 ㅒ) + 제(我的) + 동생(弟妹)" },
+        { kr: "공원 벤치에 앉아요.", roman: "gong-won ben-chi-e an-ja-yo", zh: "坐在公園長椅上。", parse: "공원(公園) + 벤치(長椅，母音 ㅔ) + 에(在) + 앉아요(坐)" },
+        { kr: "그네를 타요.", roman: "geu-ne-reul ta-yo", zh: "盪鞦韆。", parse: "그네(鞦韆，母音 ㅔ) + 를(受格) + 타요(搭乘/玩)" },
+        { kr: "미끄럼틀을 타요.", roman: "mi-kkeu-reom-teu-reul ta-yo", zh: "溜滑梯。", parse: "미끄럼틀(滑梯) + 을(受格) + 타요(玩)" },
+        { kr: "모래 놀이를 해요.", roman: "mo-rae no-ri-reul hae-yo", zh: "玩沙子。", parse: "모래(沙子，母音 ㅐ) + 놀이(遊戲) + 해요(做)" },
+        { kr: "매운 음식을 못 먹어요.", roman: "mae-un eum-si-geul mon meo-geo-yo", zh: "不敢吃辣的食物。", parse: "매운(辣的，母音 ㅐ) + 음식(食物) + 못(不能) + 먹어요(吃)" },
+        { kr: "냄새가 좋아요.", roman: "naem-sae-ga jo-a-yo", zh: "味道很香。", parse: "냄새(氣味，兩個音節皆為 ㅐ) + 좋아요(好)" },
+        { kr: "색깔이 예뻐요.", roman: "saek-kka-ri ye-ppeo-yo", zh: "顏色很漂亮。", parse: "색깔(顏色，母音 ㅐ) + 이(主格) + 예뻐요(漂亮)" },
+        { kr: "연두색을 좋아해요.", roman: "yeon-du-sae-geul jo-a-hae-yo", zh: "我喜歡草綠色。", parse: "연두색(黃綠色/草綠色) + 을(受格) + 좋아해요(喜歡)" },
+        { kr: "대답을 잘해요.", roman: "dae-da-beul ja-rae-yo", zh: "回答得很好。", parse: "대답(回答，母音 ㅐ) + 을(受格) + 잘해요(做得好)" },
+        { kr: "외투를 입어요.", roman: "oe-tu-reul i-beo-yo", zh: "穿外套。", parse: "외투(外套，母音 ㅚ) + 를(受格) + 입어요(穿)" },
+        { kr: "세수를 해요.", roman: "se-su-reul hae-yo", zh: "洗臉。", parse: "세수(洗臉，母音 ㅔ) + 를(受格) + 해요(做)" },
+        { kr: "베개를 베고 자요.", roman: "be-gae-reul be-go ja-yo", zh: "枕著枕頭睡覺。", parse: "베개(枕頭，ㅔ + ㅐ) + 베고(枕著) + 자요(睡)" },
+        { kr: "내일 또 놀아요!", roman: "nae-il tto no-ra-yo", zh: "明天再一起玩！", parse: "내일(明天) + 또(再) + 놀아요(玩)" }
       ]
     };
 
