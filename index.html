@@ -743,7 +743,7 @@
       }
     ];
 
-    // 對話資料庫（第 1～5 課完整各 50 句，共 250 句）
+    // 對話資料庫（第 1～6 課完整各 50 句，共 300 句）
     const lessonDialogs = {
       1: [
         { kr: "아기가 웃어요.", roman: "a-gi-ga u-seo-yo", zh: "寶寶在笑。", parse: "아기(寶寶) + 가(主格) + 웃어요(笑，原形 웃다)" },
@@ -1004,6 +1004,58 @@
         { kr: "수요일에 수영해요.", roman: "su-yo-i-re su-yeong-hae-yo", zh: "星期三游泳。", parse: "수요일(星期三，連音 [수요이레]) + 수영해요(游泳)" },
         { kr: "노을이 아름다워요.", roman: "no-eu-ri a-reum-da-wo-yo", zh: "晚霞很美麗。", parse: "노을(晚霞) + 이(主格，連音 [노으리]) + 아름다워요(美麗)" },
         { kr: "잘했어요, 내일 봐요!", roman: "ja-rae-sseo-yo, nae-il bwa-yo", zh: "做得很好，明天見！", parse: "잘했어요(做得好，[자래써요]) + 내일 봐요(明天見)" }
+      ],
+      6: [
+        { kr: "책상이 커요.", roman: "chaek-ssa-ngi keo-yo", zh: "書桌很大。", parse: "책상(書桌，緊音化 [책쌍]) + 이(主格) + 커요(大)" },
+        { kr: "책상을 닦아요.", roman: "chaek-ssa-ngeul da-kka-yo", zh: "擦書桌。", parse: "책상([책쌍]) + 을(受格) + 닦아요(擦拭，[다까요])" },
+        { kr: "책이 재미있어요.", roman: "chae-gi jae-mi-i-sseo-yo", zh: "書很有趣。", parse: "책(書) + 이(主格，連音 [채기]) + 재미있어요(有趣)" },
+        { kr: "책을 읽어요.", roman: "chae-geul il-geo-yo", zh: "讀書。", parse: "책(書) + 을(受格，連音 [채글]) + 읽어요([일거요])" },
+        { kr: "책방에 가요.", roman: "chaek-ppa-nge ga-yo", zh: "去書店。", parse: "책방(書店，緊音化 [책빵]) + 에(往) + 가요(去)" },
+        { kr: "책갈피가 예뻐요.", roman: "chaek-kkal-pi-ga ye-ppeo-yo", zh: "書籤很漂亮。", parse: "책갈피(書籤，[책깔피]) + 가(主格) + 예뻐요(漂亮)" },
+        { kr: "박물관에 가요.", roman: "bang-mul-gwa-ne ga-yo", zh: "去博物館。", parse: "박물관(博物館，鼻音化 [방물관]) + 에(往) + 가요(去)" },
+        { kr: "국을 먹어요.", roman: "gu-geul meo-geo-yo", zh: "喝湯。", parse: "국(湯) + 을(受格，連音 [구글]) + 먹어요(吃/喝)" },
+        { kr: "국이 뜨거워요.", roman: "gu-gi tteu-geo-wo-yo", zh: "湯很燙。", parse: "국(湯) + 이(主格，連音 [구기]) + 뜨거워요(燙)" },
+        { kr: "떡국을 먹어요.", roman: "tteok-kku-geul meo-geo-yo", zh: "吃年糕湯。", parse: "떡국(年糕湯，[떡꾹]) + 을(受格) + 먹어요(吃)" },
+        { kr: "부엌이 깨끗해요.", roman: "bu-eo-ki kkae-kkeu-tae-yo", zh: "廚房很乾淨。", parse: "부엌(廚房，代表音 [부억]) + 이(連音 [부어키]) + 깨끗해요(乾淨)" },
+        { kr: "밖이 추워요.", roman: "ba-kki chu-wo-yo", zh: "外面很冷。", parse: "밖(外面，代表音 [박]) + 이(連音 [바끼]) + 추워요(冷)" },
+        { kr: "수박이 달아요.", roman: "su-ba-gi da-ra-yo", zh: "西瓜很甜。", parse: "수박(西瓜) + 이(連音 [수바기]) + 달아요(甜)" },
+        { kr: "수박을 잘라요.", roman: "su-ba-geul jal-la-yo", zh: "切西瓜。", parse: "수박(西瓜) + 을(連音 [수바글]) + 잘라요(切)" },
+        { kr: "약국에 가요.", roman: "yak-kku-ge ga-yo", zh: "去藥局。", parse: "약국(藥局，[약꾹]) + 에(往) + 가요(去)" },
+        { kr: "약을 먹어요.", roman: "ya-geul meo-geo-yo", zh: "吃藥。", parse: "약(藥) + 을(連音 [야글]) + 먹어요(吃)" },
+        { kr: "옷이 예뻐요.", roman: "o-si ye-ppeo-yo", zh: "衣服很漂亮。", parse: "옷(衣服，代表音 [옫]) + 이(連音 [오시]) + 예뻐요(漂亮)" },
+        { kr: "옷을 입어요.", roman: "o-seul i-beo-yo", zh: "穿衣服。", parse: "옷(衣服) + 을(連音 [오슬]) + 입어요([이버요])" },
+        { kr: "옷가게에 가요.", roman: "ot-kka-ge-e ga-yo", zh: "去服飾店。", parse: "옷가게(服飾店，[옫까게]) + 에(往) + 가요(去)" },
+        { kr: "꽃이 피었어요.", roman: "kko-chi pi-eo-sseo-yo", zh: "花開了。", parse: "꽃(花，代表音 [꼳]) + 이(連音 [꼬치]) + 피었어요(開了)" },
+        { kr: "꽃을 사요.", roman: "kko-cheul sa-yo", zh: "買花。", parse: "꽃(花) + 을(連音 [꼬츨]) + 사요(買)" },
+        { kr: "꽃다발이 커요.", roman: "kkot-tta-ba-ri keo-yo", zh: "花束很大。", parse: "꽃다발(花束，代表音 [꼳따발]) + 이(主格) + 커요(大)" },
+        { kr: "빗이 필요해요.", roman: "bi-si pi-ryo-hae-yo", zh: "需要梳子。", parse: "빗(梳子，代表音 [빋]) + 이(連音 [비시]) + 필요해요(需要)" },
+        { kr: "빛이 밝아요.", roman: "bi-chi bal-ga-yo", zh: "光很明亮。", parse: "빛(光，代表音 [빋]) + 이(連音 [비치]) + 밝아요(明亮)" },
+        { kr: "낮에 공부해요.", roman: "na-je gong-bu-hae-yo", zh: "白天讀書。", parse: "낮(白天，代表音 [낟]) + 에(連音 [나제]) + 공부해요(學習)" },
+        { kr: "낯이 익어요.", roman: "na-chi i-geo-yo", zh: "覺得很眼熟。", parse: "낯(臉面，代表音 [낟]) + 이(連音 [나치]) + 익어요(熟悉)" },
+        { kr: "밭에 가요.", roman: "ba-te ga-yo", zh: "去田裡。", parse: "밭(田地，代表音 [받]) + 에(連音 [바테]) + 가요(去)" },
+        { kr: "끝이 났어요.", roman: "kkeu-chi na-sseo-yo", zh: "結束了。", parse: "끝(結束，代表音 [끋]) + 이(口蓋音化 [끄치]) + 났어요(結束)" },
+        { kr: "밑에 있어요.", roman: "mi-te i-sseo-yo", zh: "在下面。", parse: "밑(下面，代表音 [믿]) + 에(連音 [미테]) + 있어요(在)" },
+        { kr: "숟가락을 주세요.", roman: "sut-kka-ra-geul ju-se-yo", zh: "請給我湯匙。", parse: "숟가락(湯匙，[숟까락]) + 을(受格) + 주세요(請給)" },
+        { kr: "젓가락을 써요.", roman: "jeot-kka-ra-geul sseo-yo", zh: "使用筷子。", parse: "젓가락(筷子，[젇까락]) + 을(受格) + 써요(使用)" },
+        { kr: "밥이 맛있어요.", roman: "ba-bi ma-si-sseo-yo", zh: "飯很好吃。", parse: "밥(飯) + 이(連音 [바비]) + 맛있어요([마시써요])" },
+        { kr: "밥상을 차려요.", roman: "bap-ssa-ngeul cha-ryeo-yo", zh: "擺餐桌／準備飯菜。", parse: "밥상(飯桌，[밥쌍]) + 을(受格) + 차려요(準備)" },
+        { kr: "집이 가까워요.", roman: "ji-bi ga-kka-wo-yo", zh: "家很近。", parse: "집(家) + 이(連音 [지비]) + 가까워요(近)" },
+        { kr: "집에 가고 싶어요.", roman: "ji-be ga-go si-peo-yo", zh: "想回家。", parse: "집(家) + 에(連音 [지베]) + 가고 싶어요(想去)" },
+        { kr: "입이 작아요.", roman: "i-bi ja-ga-yo", zh: "嘴巴很小。", parse: "입(嘴巴) + 이(連音 [이비]) + 작아요(小)" },
+        { kr: "잎이 떨어져요.", roman: "i-pi tteo-reo-jyeo-yo", zh: "葉子掉落了。", parse: "잎(葉子，代表音 [입]) + 이(連音 [이피]) + 떨어져요(掉落)" },
+        { kr: "앞으로 가요.", roman: "a-peu-ro ga-yo", zh: "往前走。", parse: "앞(前面，代表音 [압]) + 으로(連音 [아프로]) + 가요(去)" },
+        { kr: "무릎이 아파요.", roman: "mu-reu-pi a-pa-yo", zh: "膝蓋痛。", parse: "무릎(膝蓋，代表音 [무릅]) + 이(連音 [무르피]) + 아파요(痛)" },
+        { kr: "숲이 넓어요.", roman: "su-pi neol-beo-yo", zh: "森林很遼闊。", parse: "숲(森林，代表音 [숩]) + 이(連音 [수피]) + 넓어요([널버요])" },
+        { kr: "숲에 들어가요.", roman: "su-pe deu-reo-ga-yo", zh: "走進森林裡。", parse: "숲(森林) + 에(連音 [수페]) + 들어가요(進去)" },
+        { kr: "컵이 깨졌어요.", roman: "keo-bi kkae-jyeo-sseo-yo", zh: "杯子破了。", parse: "컵(杯子) + 이(連音 [커비]) + 깨졌어요(破掉了)" },
+        { kr: "컵에 물을 따라요.", roman: "keo-be mu-reul tta-ra-yo", zh: "把水倒進杯子裡。", parse: "컵(杯子) + 에(連音 [커베]) + 물을 따라요(倒水)" },
+        { kr: "지갑을 찾아요.", roman: "ji-ga-beul cha-ja-yo", zh: "找錢包。", parse: "지갑(錢包) + 을(連音 [지가블]) + 찾아요(找)" },
+        { kr: "수업을 들어요.", roman: "su-eo-beul deu-reo-yo", zh: "上課。", parse: "수업(課程) + 을(連音 [수어블]) + 들어요(聽)" },
+        { kr: "직업이 뭐예요?", roman: "ji-geo-bi mwo-ye-yo", zh: "職業是什麼？", parse: "직업(職業，[지거비]) + 이(主格) + 뭐예요(是什麼)" },
+        { kr: "식당에 가요.", roman: "sik-tta-nge ga-yo", zh: "去餐廳。", parse: "식당(餐廳，緊音化 [식땅]) + 에(往) + 가요(去)" },
+        { kr: "식사를 해요.", roman: "sik-ssa-reul hae-yo", zh: "用餐。", parse: "식사(用餐，緊音化 [식싸]) + 를(受格) + 해요(做)" },
+        { kr: "목소리가 커요.", roman: "mok-sso-ri-ga keo-yo", zh: "聲音很大。", parse: "목소리(聲音，緊音化 [목쏘리]) + 가(主格) + 커요(大)" },
+        { kr: "받침 규칙을 알았어요!", roman: "bat-chim gyu-chi-geul a-ra-sseo-yo", zh: "我學會收尾音規則了！", parse: "받침(收尾音) + 규칙(規則) + 을(連音 [규치글]) + 알았어요(知道了)" }
       ]
     };
 
