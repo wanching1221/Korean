@@ -743,7 +743,7 @@
       }
     ];
 
-    // 對話資料庫（第 1、2、3、4 課完整各 50 句）
+    // 對話資料庫（第 1～5 課完整各 50 句，共 250 句）
     const lessonDialogs = {
       1: [
         { kr: "아기가 웃어요.", roman: "a-gi-ga u-seo-yo", zh: "寶寶在笑。", parse: "아기(寶寶) + 가(主格) + 웃어요(笑，原形 웃다)" },
@@ -952,6 +952,58 @@
         { kr: "수영을 해요.", roman: "su-yeo-ngeul hae-yo", zh: "游泳。", parse: "수영(游泳，收尾音 ㅇ) + 을(受格) + 해요(做)" },
         { kr: "정답을 맞혀요.", roman: "jeong-da-beul ma-chyeo-yo", zh: "猜對答案。", parse: "정답(正確答案，收尾音 ㅇ) + 을(受格) + 맞혀요(猜中)" },
         { kr: "참 잘했어요!", roman: "cham ja-rae-sseo-yo", zh: "做得真好！", parse: "참(真，收尾音 ㅁ) + 잘했어요(做得很好)" }
+      ],
+      5: [
+        { kr: "하늘이 맑아요.", roman: "ha-neu-ri mal-ga-yo", zh: "天空很晴朗。", parse: "하늘(天空) + 이(主格，連音 [하느리]) + 맑아요(晴朗)" },
+        { kr: "하늘을 올려다봐요.", roman: "ha-neu-reul ol-lyeo-da-bwa-yo", zh: "抬頭看天空。", parse: "하늘(天空) + 을(受格，連音 [하느를]) + 올려다봐요(仰望)" },
+        { kr: "별이 빛나요.", roman: "byeo-ri bin-na-yo", zh: "星星在閃耀。", parse: "별(星星) + 이(主格，連音 [벼리]) + 빛나요(發光，[빈나요])" },
+        { kr: "달이 밝아요.", roman: "da-ri bal-ga-yo", zh: "月亮很明亮。", parse: "달(月亮) + 이(主格，連音 [다리]) + 밝아요(亮，[발가요])" },
+        { kr: "물이 차가워요.", roman: "mu-ri cha-ga-wo-yo", zh: "水很冰冷。", parse: "물(水) + 이(主格，連音 [무리]) + 차가워요(冰)" },
+        { kr: "물을 마셔요.", roman: "mu-reul ma-syeo-yo", zh: "喝水。", parse: "물(水) + 을(受格，連音 [무를]) + 마셔요(喝)" },
+        { kr: "불이 켜졌어요.", roman: "bu-ri kyeo-jyeo-sseo-yo", zh: "燈亮了。", parse: "불(火/燈) + 이(主格，連音 [부리]) + 켜졌어요(打開了)" },
+        { kr: "불을 꺼요.", roman: "bu-reul kkeo-yo", zh: "關燈。", parse: "불(燈) + 을(受格，連音 [부를]) + 꺼요(關掉)" },
+        { kr: "발이 아파요.", roman: "ba-ri a-pa-yo", zh: "腳痛。", parse: "발(腳) + 이(主格，連音 [바리]) + 아파요(痛)" },
+        { kr: "말이 빨라요.", roman: "ma-ri ppal-la-yo", zh: "馬跑得很快／說話很快。", parse: "말(馬/話) + 이(主格，連音 [마리]) + 빨라요(快)" },
+        { kr: "말을 잘해요.", roman: "ma-reul ja-rae-yo", zh: "話說得很好。", parse: "말(話) + 을(受格，連音 [마를]) + 잘해요(做得好)" },
+        { kr: "팔이 길어요.", roman: "pa-ri gi-reo-yo", zh: "手臂很長。", parse: "팔(手臂) + 이(主格，連音 [파리]) + 길어요(長)" },
+        { kr: "길에서 걸어요.", roman: "gi-re-seo geo-reo-yo", zh: "在路上走。", parse: "길(路) + 에서(在，連音 [기레서]) + 걸어요(走，[거러요])" },
+        { kr: "길을 건너요.", roman: "gi-reul geon-neo-yo", zh: "過馬路。", parse: "길(路) + 을(受格，連音 [기를]) + 건너요(橫越)" },
+        { kr: "돌이 단단해요.", roman: "do-ri dan-dan-hae-yo", zh: "石頭很堅硬。", parse: "돌(石頭) + 이(主格，連音 [도리]) + 단단해요(堅硬)" },
+        { kr: "돌을 주워요.", roman: "do-reul ju-wo-yo", zh: "撿石頭。", parse: "돌(石頭) + 을(受格，連音 [도를]) + 주워요(撿)" },
+        { kr: "실이 길어요.", roman: "si-ri gi-reo-yo", zh: "線很長。", parse: "실(線) + 이(主格，連音 [시리]) + 길어요(長)" },
+        { kr: "줄을 서요.", roman: "ju-reul seo-yo", zh: "排隊。", parse: "줄(隊伍/繩子) + 을(受格，連音 [주를]) + 서요(站)" },
+        { kr: "종이를 잘라요.", roman: "jong-i-reul jal-la-yo", zh: "剪紙。", parse: "종이(紙) + 를(受格) + 잘라요(剪/切，原形 자르다)" },
+        { kr: "가을이 왔어요.", roman: "ga-eu-ri wa-sseo-yo", zh: "秋天來了。", parse: "가을(秋天) + 이(主格，連音 [가으리]) + 왔어요(來了)" },
+        { kr: "겨울이 추워요.", roman: "gyeo-u-ri chu-wo-yo", zh: "冬天很冷。", parse: "겨울(冬天) + 이(主格，連音 [겨우리]) + 추워요(冷)" },
+        { kr: "마을이 조용해요.", roman: "ma-eu-ri jo-yong-hae-yo", zh: "村莊很安靜。", parse: "마을(村莊) + 이(主格，連音 [마으리]) + 조용해요(安靜)" },
+        { kr: "거울을 봐요.", roman: "geo-u-reul bwa-yo", zh: "照鏡子。", parse: "거울(鏡子) + 을(受格，連音 [거우를]) + 봐요(看)" },
+        { kr: "구슬이 굴러요.", roman: "gu-seu-ri gul-leo-yo", zh: "彈珠滾動。", parse: "구슬(彈珠) + 이(主格，連音 [구스리]) + 굴러요(滾)" },
+        { kr: "날씨가 쌀쌀해요.", roman: "nal-ssi-ga ssal-ssal-hae-yo", zh: "天氣涼颼颼的。", parse: "날씨(天氣) + 가(主格) + 쌀쌀해요(涼冷)" },
+        { kr: "교실이 넓어요.", roman: "gyo-si-ri neol-beo-yo", zh: "教室很寬敞。", parse: "교실(教室) + 이(主格，連音 [교시리]) + 넓어요([널버요])" },
+        { kr: "교실에서 공부해요.", roman: "gyo-si-re-seo gong-bu-hae-yo", zh: "在教室學習。", parse: "교실(教室) + 에서(在，連音 [교시레서]) + 공부해요(學習)" },
+        { kr: "화장실에 가요.", roman: "hwa-jang-si-re ga-yo", zh: "去洗手間。", parse: "화장실(廁所) + 에(往，連音 [화장시레]) + 가요(去)" },
+        { kr: "연필이 짧아요.", roman: "yeon-pi-ri jjal-ba-yo", zh: "鉛筆很短。", parse: "연필(鉛筆) + 이(主格，連音 [연피리]) + 짧아요([짤바요])" },
+        { kr: "연필을 깎아요.", roman: "yeon-pi-reul kka-kka-yo", zh: "削鉛筆。", parse: "연필(鉛筆) + 을(受格，連音 [연피를]) + 깎아요(削)" },
+        { kr: "과일이 달아요.", roman: "gwa-i-ri da-ra-yo", zh: "水果很甜。", parse: "과일(水果) + 이(主格，連音 [과이리]) + 달아요(甜)" },
+        { kr: "과일을 씻어요.", roman: "gwa-i-reul ssi-seo-yo", zh: "洗水果。", parse: "과일(水果) + 을(受格，連音 [과이를]) + 씻어요(洗)" },
+        { kr: "딸기가 빨개요.", roman: "ttal-gi-ga ppal-gae-yo", zh: "草莓紅紅的。", parse: "딸기(草莓，緊音 ㄸ + ㄹ) + 가(主格) + 빨개요(紅)" },
+        { kr: "쌀로 밥을 해요.", roman: "ssal-lo ba-beul hae-yo", zh: "用米煮飯。", parse: "쌀(米) + 로(用，流音 [쌀로]) + 밥을 해요(煮飯)" },
+        { kr: "꿀이 달아요.", roman: "kku-ri da-ra-yo", zh: "蜂蜜很甜。", parse: "꿀(蜂蜜) + 이(主格，連音 [꾸리]) + 달아요(甜)" },
+        { kr: "뿔이 길어요.", roman: "ppu-ri gi-reo-yo", zh: "角很長。", parse: "뿔(角) + 이(主格，連音 [뿌리]) + 길어요(長)" },
+        { kr: "딸이 예뻐요.", roman: "tta-ri ye-ppeo-yo", zh: "女兒很漂亮。", parse: "딸(女兒) + 이(主格，連音 [따리]) + 예뻐요(漂亮)" },
+        { kr: "이불을 덮어요.", roman: "i-bu-reul deo-peo-yo", zh: "蓋棉被。", parse: "이불(棉被) + 을(受格，連音 [이부를]) + 덮어요(蓋)" },
+        { kr: "얼굴이 밝아요.", roman: "eol-gu-ri bal-ga-yo", zh: "氣色/臉色很明亮。", parse: "얼굴(臉) + 이(主格，連音 [얼구리]) + 밝아요(亮)" },
+        { kr: "벌이 날아가요.", roman: "beo-ri na-ra-ga-yo", zh: "蜜蜂飛走了。", parse: "벌(蜜蜂) + 이(主格，連音 [버리]) + 날아가요(飛去)" },
+        { kr: "풀을 뽑아요.", roman: "pu-reul ppo-ba-yo", zh: "拔草。", parse: "풀(草) + 을(受格，連音 [푸를]) + 뽑아요(拔)" },
+        { kr: "칼로 잘라요.", roman: "kal-lo jal-la-yo", zh: "用刀切。", parse: "칼(刀) + 로(用，[칼로]) + 잘라요(切)" },
+        { kr: "팔이 아파서 쉬어요.", roman: "pa-ri a-pa-seo swi-eo-yo", zh: "手臂痛所以休息。", parse: "팔이([파리]) + 아파서(痛所以) + 쉬어요(休息)" },
+        { kr: "별을 세어요.", roman: "byeo-reul se-eo-yo", zh: "數星星。", parse: "별(星星) + 을(受格，連音 [벼를]) + 세어요(數)" },
+        { kr: "달력에 표시해요.", roman: "dal-lyeo-ge pyo-si-hae-yo", zh: "在日曆上做記號。", parse: "달력(日曆，[달려게]) + 에(在) + 표시해요(標示)" },
+        { kr: "일요일에 쉬어요.", roman: "i-ryo-i-re swi-eo-yo", zh: "星期天休息。", parse: "일요일(星期日，連音 [이료이레]) + 쉬어요(休息)" },
+        { kr: "월요일에 만나요.", roman: "wo-ryo-i-re man-na-yo", zh: "星期一見。", parse: "월요일(星期一，連音 [워료이레]) + 만나요(見面)" },
+        { kr: "수요일에 수영해요.", roman: "su-yo-i-re su-yeong-hae-yo", zh: "星期三游泳。", parse: "수요일(星期三，連音 [수요이레]) + 수영해요(游泳)" },
+        { kr: "노을이 아름다워요.", roman: "no-eu-ri a-reum-da-wo-yo", zh: "晚霞很美麗。", parse: "노을(晚霞) + 이(主格，連音 [노으리]) + 아름다워요(美麗)" },
+        { kr: "잘했어요, 내일 봐요!", roman: "ja-rae-sseo-yo, nae-il bwa-yo", zh: "做得很好，明天見！", parse: "잘했어요(做得好，[자래써요]) + 내일 봐요(明天見)" }
       ]
     };
 
