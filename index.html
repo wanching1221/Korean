@@ -743,7 +743,7 @@
       }
     ];
 
-    // 對話資料庫（第 1 課完整收錄 50 句；其餘課次預留擴充結構）
+    // 對話資料庫（第 1 課 50 句 + 第 2 課 50 句完整收錄）
     const lessonDialogs = {
       1: [
         { kr: "아기가 웃어요.", roman: "a-gi-ga u-seo-yo", zh: "寶寶在笑。", parse: "아기(寶寶) + 가(主格) + 웃어요(笑，原形 웃다)" },
@@ -796,6 +796,58 @@
         { kr: "사랑해요.", roman: "sa-rang-hae-yo", zh: "我愛你。", parse: "사랑(愛) + 해요(做)" },
         { kr: "또 만나요.", roman: "tto man-na-yo", zh: "下次再見。", parse: "또(再/又) + 만나요(見面)" },
         { kr: "조심히 가세요.", roman: "jo-sim-hi ga-se-yo", zh: "路上小心。", parse: "조심히(小心地) + 가세요(請走)" }
+      ],
+      2: [
+        { kr: "눈이 커요.", roman: "nu-ni keo-yo", zh: "眼睛很大。", parse: "눈(眼睛) + 이(主格) + 커요(大)" },
+        { kr: "눈을 감아요.", roman: "nu-neul ga-ma-yo", zh: "閉上眼睛。", parse: "눈(眼睛) + 을(受格) + 감아요(閉上)" },
+        { kr: "눈을 떠요.", roman: "nu-neul tteo-yo", zh: "睜開眼睛。", parse: "눈(眼睛) + 을(受格) + 떠요(張開)" },
+        { kr: "코가 높아요.", roman: "ko-ga no-pa-yo", zh: "鼻子很挺。", parse: "코(鼻子) + 가(主格) + 높아요(高，[노파요])" },
+        { kr: "입을 벌려요.", roman: "i-beul beol-lyeo-yo", zh: "張開嘴巴。", parse: "입(嘴巴) + 을(受格) + 벌려요(張開)" },
+        { kr: "입을 다물어요.", roman: "i-beul da-mu-reo-yo", zh: "閉上嘴巴。", parse: "입(嘴巴) + 을(受格) + 다물어요(閉上)" },
+        { kr: "귀가 두 개예요.", roman: "gwi-ga du gae-ye-yo", zh: "有兩隻耳朵。", parse: "귀(耳朵) + 가(主格) + 두 개예요(兩個)" },
+        { kr: "귀가 간지러워요.", roman: "gwi-ga gan-ji-reo-wo-yo", zh: "耳朵癢癢的。", parse: "귀(耳朵) + 가(主格) + 간지러워요(癢)" },
+        { kr: "손이 깨끗해요.", roman: "so-ni kkae-kkeu-tae-yo", zh: "手很乾淨。", parse: "손(手) + 이(主格) + 깨끗해요(乾淨)" },
+        { kr: "손을 씻으세요.", roman: "so-neul ssi-seu-se-yo", zh: "請洗手。", parse: "손(手) + 을(受格) + 씻으세요(請洗)" },
+        { kr: "손가락이 다섯 개예요.", roman: "son-ga-ra-gi da-seot gae-ye-yo", zh: "有五根手指頭。", parse: "손가락(手指) + 이(主格) + 다섯 개예요(五個)" },
+        { kr: "발이 커요.", roman: "ba-ri keo-yo", zh: "腳很大。", parse: "발(腳) + 이(主格) + 커요(大)" },
+        { kr: "발을 닦아요.", roman: "ba-reul da-kka-yo", zh: "擦腳／洗腳。", parse: "발(腳) + 을(受格) + 닦아요(擦拭)" },
+        { kr: "발가락이 아파요.", roman: "bal-ga-ra-gi a-pa-yo", zh: "腳趾痛。", parse: "발가락(腳趾) + 이(主格) + 아파요(痛)" },
+        { kr: "머리가 아파요.", roman: "meo-ri-ga a-pa-yo", zh: "我頭痛。", parse: "머리(頭) + 가(主格) + 아파요(痛)" },
+        { kr: "머리를 감아요.", roman: "meo-ri-reul ga-ma-yo", zh: "洗頭。", parse: "머리(頭髮) + 를(受格) + 감아요(洗頭)" },
+        { kr: "머리가 길어요.", roman: "meo-ri-ga gi-reo-yo", zh: "頭髮很長。", parse: "머리(頭髮) + 가(主格) + 길어요(長)" },
+        { kr: "머리가 짧아요.", roman: "meo-ri-ga jjal-ba-yo", zh: "頭髮很短。", parse: "머리(頭髮) + 가(主格) + 짧아요(短)" },
+        { kr: "얼굴을 씻어요.", roman: "eol-gu-reul ssi-seo-yo", zh: "洗臉。", parse: "얼굴(臉) + 을(受格) + 씻어요(洗)" },
+        { kr: "얼굴이 예뻐요.", roman: "eol-gu-ri ye-ppeo-yo", zh: "臉很漂亮。", parse: "얼굴(臉) + 이(主格) + 예뻐요(漂亮)" },
+        { kr: "볼이 빨개요.", roman: "bo-ri ppal-gae-yo", zh: "臉頰紅紅的。", parse: "볼(臉頰) + 이(主格) + 빨개요(紅色)" },
+        { kr: "이가 하얘요.", roman: "i-ga ha-yae-yo", zh: "牙齒白白的。", parse: "이(牙齒) + 가(主格) + 하얘요(白色)" },
+        { kr: "이를 닦아요.", roman: "i-reul da-kka-yo", zh: "刷牙。", parse: "이(牙齒) + 를(受格) + 닦아요(刷/擦)" },
+        { kr: "이가 아파요.", roman: "i-ga a-pa-yo", zh: "我牙痛。", parse: "이(牙齒) + 가(主格) + 아파요(痛)" },
+        { kr: "목이 아파요.", roman: "mo-gi a-pa-yo", zh: "我喉嚨痛。", parse: "목(脖子/喉嚨) + 이(主格) + 아파요(痛)" },
+        { kr: "배가 아파요.", roman: "bae-ga a-pa-yo", zh: "我肚子痛。", parse: "배(肚子) + 가(主格) + 아파요(痛)" },
+        { kr: "허리가 아파요.", roman: "heo-ri-ga a-pa-yo", zh: "我腰痛。", parse: "허리(腰) + 가(主格) + 아파요(痛)" },
+        { kr: "다리가 길어요.", roman: "da-ri-ga gi-reo-yo", zh: "腿很長。", parse: "다리(腿) + 가(主格) + 길어요(長)" },
+        { kr: "다리가 아파요.", roman: "da-ri-ga a-pa-yo", zh: "我的腳/腿好痠痛。", parse: "다리(腿) + 가(主格) + 아파요(痛)" },
+        { kr: "팔이 아파요.", roman: "pa-ri a-pa-yo", zh: "手臂痛。", parse: "팔(手臂) + 이(主格) + 아파요(痛)" },
+        { kr: "어깨가 무거워요.", roman: "eo-kkae-ga mu-geo-wo-yo", zh: "肩膀好重（痠）。", parse: "어깨(肩膀) + 가(主格) + 무거워요(重)" },
+        { kr: "무릎이 아파요.", roman: "mu-reu-pi a-pa-yo", zh: "膝蓋痛。", parse: "무릎(膝蓋) + 이(主格) + 아파요(痛)" },
+        { kr: "손을 흔들어요.", roman: "so-neul heun-deu-reo-yo", zh: "揮手。", parse: "손(手) + 을(受格) + 흔들어요(搖晃/揮動)" },
+        { kr: "고개를 끄덕여요.", roman: "go-gae-reul kkeu-deo-gyeo-yo", zh: "點頭。", parse: "고개(頭/頸) + 를(受格) + 끄덕여요(點頭)" },
+        { kr: "코를 풀어요.", roman: "ko-reul pu-reo-yo", zh: "擤鼻涕。", parse: "코(鼻子) + 를(受格) + 풀어요(解/擤)" },
+        { kr: "눈물이 나요.", roman: "nun-mu-ri na-yo", zh: "流眼淚了。", parse: "눈물(眼淚) + 이(主格) + 나요(冒出/流出)" },
+        { kr: "콧물이 나요.", roman: "kon-mu-ri na-yo", zh: "流鼻水了。", parse: "콧물(鼻涕，[콘물]) + 이(主格) + 나요(流出)" },
+        { kr: "기침이 나요.", roman: "gi-chi-mi na-yo", zh: "一直咳嗽。", parse: "기침(咳嗽) + 이(主格) + 나요(發出)" },
+        { kr: "열이 나요.", roman: "yeo-ri na-yo", zh: "發燒了。", parse: "열(熱度) + 이(主格) + 나요(出現)" },
+        { kr: "몸이 뜨거워요.", roman: "mo-mi tteu-geo-wo-yo", zh: "身體好燙。", parse: "몸(身體) + 이(主格) + 뜨거워요(燙)" },
+        { kr: "손이 차가워요.", roman: "so-ni cha-ga-wo-yo", zh: "手好冰冷。", parse: "손(手) + 이(主格) + 차가워요(冰冷)" },
+        { kr: "몸이 좋아요.", roman: "mo-mi jo-a-yo", zh: "身體很好。", parse: "몸(身體) + 이(主格) + 좋아요(好)" },
+        { kr: "키가 커요.", roman: "ki-ga keo-yo", zh: "個子很高。", parse: "키(身高) + 가(主格) + 커요(大/高)" },
+        { kr: "키가 작아요.", roman: "ki-ga ja-ga-yo", zh: "個子很嬌小。", parse: "키(身高) + 가(主格) + 작아요(小/矮)" },
+        { kr: "목소리가 좋아요.", roman: "mok-so-ri-ga jo-a-yo", zh: "聲音很好聽。", parse: "목소리(聲音) + 가(主格) + 좋아요(好)" },
+        { kr: "귀로 들어요.", roman: "gwi-ro deu-reo-yo", zh: "用耳朵聽。", parse: "귀(耳朵) + 로(用) + 들어요(聽)" },
+        { kr: "눈으로 봐요.", roman: "nu-neu-ro bwa-yo", zh: "用眼睛看。", parse: "눈(眼睛) + 으로(用) + 봐요(看)" },
+        { kr: "코로 냄새를 맡아요.", roman: "ko-ro naem-sae-reul ma-ta-yo", zh: "用鼻子聞味道。", parse: "코(鼻子) + 로(用) + 냄새(味道) + 맡아요(聞)" },
+        { kr: "손으로 만져요.", roman: "so-neu-ro man-jyeo-yo", zh: "用手摸。", parse: "손(手) + 으로(用) + 만져요(摸)" },
+        { kr: "발로 걸어요.", roman: "bal-lo geo-reo-yo", zh: "用腳走路。", parse: "발(腳) + 로(用) + 걸어요(走)" }
       ]
     };
 
@@ -834,7 +886,6 @@
       window.speechSynthesis.onvoiceschanged = loadKoreanVoice;
     }
 
-    // ✅ 已更新：強制控制倍速，讓正常與龜速差異非常明顯
     let fallbackAudio = null;
     function playCloudTTS(text, rate) {
       try {
@@ -1048,7 +1099,6 @@
       clearCanvas();
     }
 
-    // ✅ 已更新：高解析度清晰純黑細筆尖手寫畫布（DPR縮放 + #000000 + 6.5px）
     const canvas = document.getElementById("drawCanvas");
     const ctx = canvas.getContext("2d");
     const DPR = Math.max(2, window.devicePixelRatio || 2);
@@ -1104,7 +1154,6 @@
         return;
       }
 
-      // 標準字形參考圖
       const offRef = document.createElement("canvas");
       offRef.width = BASE_SIZE; offRef.height = BASE_SIZE;
       const octx = offRef.getContext("2d");
@@ -1112,7 +1161,6 @@
       octx.textAlign = "center"; octx.textBaseline = "middle";
       octx.fillStyle = "#000"; octx.fillText(selectedChar, 130, 134);
 
-      // 將高解析度手寫畫布縮放回 BASE_SIZE 以精準比對
       const offUser = document.createElement("canvas");
       offUser.width = BASE_SIZE; offUser.height = BASE_SIZE;
       const uctx = offUser.getContext("2d");
