@@ -302,7 +302,7 @@
             <div class="zh-translation" id="zhSentence"></div>
             <div class="audio-btn-group">
               <button class="btn-speak-normal" id="btnSpeakNormal">🔊 正常發音</button>
-              <button class="btn-speak-slow" id="btnSpeakSlow">🐢 慢速跟讀 (0.65x)</button>
+              <button class="btn-speak-slow" id="btnSpeakSlow">🐢 龜速跟讀 (0.55x)</button>
             </div>
           </div>
 
@@ -353,7 +353,7 @@
             <div class="board-meta">🎧 盲聽挑戰：仔細聽韓語句子，選出正確的中文意思</div>
             <div style="margin: 16px 0;">
               <button class="btn-speak-normal" id="btnQuizPlay">🔊 播放題目語音</button>
-              <button class="btn-speak-slow" id="btnQuizSlow" style="margin-left:8px;">🐢 慢速提示</button>
+              <button class="btn-speak-slow" id="btnQuizSlow" style="margin-left:8px;">🐢 龜速提示</button>
             </div>
             <div class="quiz-options" id="quizOptions"></div>
             <p id="quizFeedback" style="font-weight:800; margin-top:14px;"></p>
@@ -362,7 +362,7 @@
 
         <!-- 4. 田字格習字 -->
         <div id="viewWrite" style="display:none;">
-          <div class="board-meta" style="text-align:center; margin-bottom:10px;">✍️ 點選下方韓文字進行放大描寫練習（細筆尖 7px）</div>
+          <div class="board-meta" style="text-align:center; margin-bottom:10px;">✍️ 點選下方韓文字進行放大描寫練習（純黑細筆尖 6.5px）</div>
           <div class="char-selector" id="charSelector"></div>
           <div class="struct-hint" id="charStructHint"></div>
           <div class="canvas-stage">
@@ -799,17 +799,15 @@
       ]
     };
 
-    // 為尚未單獨展開 50 句的課次提供範例對話
     function getDialogsForLesson(lessonId) {
       if (lessonDialogs[lessonId]) return lessonDialogs[lessonId];
       const l = lessons.find(x => x.id === lessonId) || lessons[0];
-      const base = [
+      return [
         { kr: l.kr, roman: l.roman, zh: l.zh, parse: l.breakdown },
         ...l.extensions.map(ext => ({
           kr: ext.kr, roman: ext.roman, zh: ext.zh, parse: "本課延伸生活短句（可點擊右側按鈕慢速跟讀）"
         }))
       ];
-      return base;
     }
 
     let completedIds = JSON.parse(localStorage.getItem("kr_g1_completed") || "[]");
@@ -836,14 +834,19 @@
       window.speechSynthesis.onvoiceschanged = loadKoreanVoice;
     }
 
+    // ✅ 已更新：強制控制倍速，讓正常與龜速差異非常明顯
     let fallbackAudio = null;
     function playCloudTTS(text, rate) {
       try {
         if (fallbackAudio) fallbackAudio.pause();
         const encoded = encodeURIComponent(text);
-        const speed = rate < 0.8 ? 0.65 : 0.9;
+        const speed = rate < 0.8 ? 0.5 : 1.0;
         const url = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encoded}&tl=ko&total=1&idx=0&textlen=${text.length}&client=tw-ob&ttsspeed=${speed}`;
         fallbackAudio = new Audio(url);
+        fallbackAudio.preservesPitch = true;
+        fallbackAudio.webkitPreservesPitch = true;
+        fallbackAudio.mozPreservesPitch = true;
+        fallbackAudio.playbackRate = rate < 0.8 ? 0.55 : 1.0;
         fallbackAudio.play().catch(() => {});
       } catch (e) {}
     }
@@ -851,6 +854,8 @@
     function speakKorean(text, rate = 0.95) {
       if (!text) return;
       incrementPractice();
+      const targetRate = rate < 0.8 ? 0.5 : 0.95;
+
       if ("speechSynthesis" in window) {
         loadKoreanVoice();
         if (bestKoreanVoice) {
@@ -858,18 +863,18 @@
           const utter = new SpeechSynthesisUtterance(text);
           utter.voice = bestKoreanVoice;
           utter.lang = "ko-KR";
-          utter.rate = rate;
+          utter.rate = targetRate;
           utter.pitch = 1.05;
           utter.volume = 1.0;
           let started = false;
           utter.onstart = () => { started = true; };
-          utter.onerror = () => { playCloudTTS(text, rate); };
+          utter.onerror = () => { playCloudTTS(text, targetRate); };
           window.speechSynthesis.speak(utter);
-          setTimeout(() => { if (!started && !window.speechSynthesis.speaking) playCloudTTS(text, rate); }, 450);
+          setTimeout(() => { if (!started && !window.speechSynthesis.speaking) playCloudTTS(text, targetRate); }, 450);
           return;
         }
       }
-      playCloudTTS(text, rate);
+      playCloudTTS(text, targetRate);
     }
 
     function incrementPractice() {
@@ -973,7 +978,7 @@
             </div>
             <div class="dialog-actions">
               <button class="mini-play-btn normal" onclick="speakKorean('${d.kr.replace(/'/g, "\\'")}', 0.95)">🔊</button>
-              <button class="mini-play-btn" onclick="speakKorean('${d.kr.replace(/'/g, "\\'")}', 0.65)">🐢</button>
+              <button class="mini-play-btn" onclick="speakKorean('${d.kr.replace(/'/g, "\\'")}', 0.5)">🐢</button>
             </div>
           </div>
           <div class="dialog-parse">🧩 <strong>解析：</strong>${d.parse}</div>
@@ -1043,21 +1048,33 @@
       clearCanvas();
     }
 
-    // 細筆尖手寫畫布（從 14px 調整為 7px）
+    // ✅ 已更新：高解析度清晰純黑細筆尖手寫畫布（DPR縮放 + #000000 + 6.5px）
     const canvas = document.getElementById("drawCanvas");
     const ctx = canvas.getContext("2d");
+    const DPR = Math.max(2, window.devicePixelRatio || 2);
+    const BASE_SIZE = 260;
+
+    canvas.width = BASE_SIZE * DPR;
+    canvas.height = BASE_SIZE * DPR;
+    canvas.style.width = `${BASE_SIZE}px`;
+    canvas.style.height = `${BASE_SIZE}px`;
+    ctx.scale(DPR, DPR);
+
     let drawing = false;
     let strokePoints = 0;
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
-    ctx.lineWidth = 7;
-    ctx.strokeStyle = "#2D2926";
+    ctx.lineWidth = 6.5;
+    ctx.strokeStyle = "#000000";
 
     function getPos(e) {
       const rect = canvas.getBoundingClientRect();
       const clientX = e.touches ? e.touches[0].clientX : e.clientX;
       const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      return { x: ((clientX - rect.left) / rect.width) * canvas.width, y: ((clientY - rect.top) / rect.height) * canvas.height };
+      return {
+        x: ((clientX - rect.left) / rect.width) * BASE_SIZE,
+        y: ((clientY - rect.top) / rect.height) * BASE_SIZE
+      };
     }
     function startDraw(e) { e.preventDefault(); drawing = true; const pos = getPos(e); ctx.beginPath(); ctx.moveTo(pos.x, pos.y); strokePoints += 1; }
     function moveDraw(e) { if (!drawing) return; e.preventDefault(); const pos = getPos(e); ctx.lineTo(pos.x, pos.y); ctx.stroke(); strokePoints += 1; }
@@ -1071,7 +1088,7 @@
     window.addEventListener("touchend", endDraw);
 
     function clearCanvas() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.clearRect(0, 0, BASE_SIZE, BASE_SIZE);
       strokePoints = 0;
       document.getElementById("scoreResult").style.display = "none";
     }
@@ -1086,15 +1103,23 @@
         commentEl.textContent = "請沿著田字格中的淡紅色韓文字完整描寫一輪再評分！";
         return;
       }
-      const off = document.createElement("canvas");
-      off.width = 260; off.height = 260;
-      const octx = off.getContext("2d");
+
+      // 標準字形參考圖
+      const offRef = document.createElement("canvas");
+      offRef.width = BASE_SIZE; offRef.height = BASE_SIZE;
+      const octx = offRef.getContext("2d");
       octx.font = "700 175px 'Noto Sans KR', sans-serif";
       octx.textAlign = "center"; octx.textBaseline = "middle";
       octx.fillStyle = "#000"; octx.fillText(selectedChar, 130, 134);
 
-      const refData = octx.getImageData(0, 0, 260, 260).data;
-      const userData = ctx.getImageData(0, 0, 260, 260).data;
+      // 將高解析度手寫畫布縮放回 BASE_SIZE 以精準比對
+      const offUser = document.createElement("canvas");
+      offUser.width = BASE_SIZE; offUser.height = BASE_SIZE;
+      const uctx = offUser.getContext("2d");
+      uctx.drawImage(canvas, 0, 0, BASE_SIZE, BASE_SIZE);
+
+      const refData = octx.getImageData(0, 0, BASE_SIZE, BASE_SIZE).data;
+      const userData = uctx.getImageData(0, 0, BASE_SIZE, BASE_SIZE).data;
       let refPixels = 0, hitPixels = 0, extraPixels = 0;
       for (let i = 3; i < refData.length; i += 16) {
         const isRef = refData[i] > 50, isUser = userData[i] > 50;
@@ -1138,9 +1163,9 @@
     });
 
     document.getElementById("btnSpeakNormal").addEventListener("click", () => speakKorean(lessons.find(l => l.id === currentLessonId).kr, 0.95));
-    document.getElementById("btnSpeakSlow").addEventListener("click", () => speakKorean(lessons.find(l => l.id === currentLessonId).kr, 0.65));
+    document.getElementById("btnSpeakSlow").addEventListener("click", () => speakKorean(lessons.find(l => l.id === currentLessonId).kr, 0.5));
     document.getElementById("btnQuizPlay").addEventListener("click", () => speakKorean(lessons.find(l => l.id === currentLessonId).kr, 0.95));
-    document.getElementById("btnQuizSlow").addEventListener("click", () => speakKorean(lessons.find(l => l.id === currentLessonId).kr, 0.65));
+    document.getElementById("btnQuizSlow").addEventListener("click", () => speakKorean(lessons.find(l => l.id === currentLessonId).kr, 0.5));
     document.getElementById("btnStamp").addEventListener("click", () => {
       if (!completedIds.includes(currentLessonId)) { completedIds.push(currentLessonId); speakKorean("참 잘했어요!", 1.0); }
       else { completedIds = completedIds.filter(id => id !== currentLessonId); }
